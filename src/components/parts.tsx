@@ -15,17 +15,29 @@ export const Icon = ({ name }: { name: keyof typeof paths }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name]} /></svg>
 );
 
-/** The word as it is written, with the target sound picked out. */
-export const Written = ({ word }: { word: Word }) => (
+/** The word as it is written, with the target sound picked out in its net's colour. */
+export const Written = ({ word, mark }: { word: Word; mark?: { graphemes: string[]; net: number } }) => (
   <span className="written" lang="fr">
-    <small>{word.article}</small>{' '}
-    {word.graphemes.map((g, i) => (g === word.sound ? <b key={i} className={`s-${g}`}>{g}</b> : g))}
+    {word.article && <small>{word.article}{!word.article.endsWith("'") && ' '}</small>}
+    {word.graphemes.map((g, i) => (mark?.graphemes.includes(g) ? <b key={i} className={`net${mark.net}`}>{g}</b> : g))}
   </span>
+);
+
+/** Emoji, or digits for the numbers theme. */
+export const Picture = ({ of }: { of: string }) => (
+  <span className={`picture ${/^\d+$/.test(of) ? 'digits' : ''}`} aria-hidden="true">{of}</span>
 );
 
 export const Round = ({ label, onClick, children, className = '' }: {
   label: string; onClick: () => void; children: ReactNode; className?: string;
 }) => <button className={`round ${className}`} aria-label={label} onClick={onClick}>{children}</button>;
+
+/** One dot per question. */
+export const Pucks = ({ total, at, filled }: { total: number; at: number; filled: boolean }) => (
+  <ol className="pucks" aria-label={`Rondelle ${at + 1} de ${total}`}>
+    {Array.from({ length: total }, (_, i) => <li key={i} className={i < at || (i === at && filled) ? 'in' : i === at ? 'now' : ''} />)}
+  </ol>
+);
 
 export const Jersey = ({ n }: { n: number }) => (
   <svg className={`jersey j${n % 4}`} viewBox="0 0 100 96" role="img" aria-label={`Joueur ${n}`}>

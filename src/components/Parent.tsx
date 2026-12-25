@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { clipList, unit, withArticle } from '../lib/content';
+import { clipGroups, getWord, soundKey, themes, units, vocabKey, withArticle } from '../lib/content';
 import { isOwn, playBlob, removeOwn, say, saveOwn, stop } from '../lib/audio';
-import { clearProgress, db, exportProgress, importProgress, safe, type Attempt } from '../lib/db';
+import { clearProgress, db, exportProgress, importProgress, safe, type Attempt, type CardRow } from '../lib/db';
+import { isKnown } from '../lib/scheduler';
 import { canRecord, record, type Recording } from '../lib/recorder';
 
 type Check = [name: string, state: 'ok' | 'no' | 'unknown', detail: string];
@@ -23,6 +24,7 @@ async function deviceChecks(): Promise<Check[]> {
 export function Parent({ onClose, onChange }: { onClose: () => void; onChange: () => void }) {
   const [checks, setChecks] = useState<Check[]>([]);
   const [attempts, setAttempts] = useState<Attempt[]>([]);
+  const [cards, setCards] = useState<CardRow[]>([]);
   const [sessions, setSessions] = useState(0);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState('');
@@ -34,6 +36,7 @@ export function Parent({ onClose, onChange }: { onClose: () => void; onChange: (
   async function refresh() {
     setChecks(await deviceChecks());
     setAttempts(await safe(() => db.attempts.toArray(), []));
+    setCards(await safe(() => db.cards.toArray(), []));
     setSessions(await safe(() => db.sessions.count(), 0));
   }
   useEffect(() => { void refresh(); return () => { live.current?.stop(); stop(); }; }, []);
@@ -75,15 +78,21 @@ export function Parent({ onClose, onChange }: { onClose: () => void; onChange: (
     } catch (e) { setNote(`Not restored: ${(e as Error).message}. Nothing was changed.`); }
   }
 
-  const bySound = unit.sounds.map((s) => {
-    const ids = new Set(unit.words.filter((w) => w.sound === s.id).map((w) => w.id));
-    const mine = attempts.filter((a) => ids.has(a.wordId));
-    return { id: s.id, n: mine.length, right: mine.filter((a) => !a.misses).length };
+  const score = (keys: string[]) => {
+    const mine = attempts.filter((a) => keys.includes(a.wordId));
+    return { n: mine.length, right: mine.filter((a) => !a.misses).length };
+  };
+  const byUnit = units.map((u) => ({ id: u.id, sounds: u.sounds.map((s) => ({ id: s.id, ...score(s.words.map((w) => soundKey(u.id, w))) })) }))
+    .filter((u) => u.sounds.some((s) => s.n));
+  const cardOf = new Map(cards.map((r) => [r.id, r.card]));
+  const byTheme = themes.map((t) => {
+    const mine = t.words.map((w) => cardOf.get(vocabKey(w)));
+    return { t, met: mine.filter(Boolean).length, known: mine.filter(isKnown).length };
   });
-  const words = unit.words.map((w) => {
-    const mine = attempts.filter((a) => a.wordId === w.id);
-    return { w, n: mine.length, right: mine.filter((a) => !a.misses).length };
-  }).filter((r) => r.n).sort((a, b) => a.right / a.n - b.right / b.n);
+  const hardest = [...new Set(attempts.map((a) => a.wordId))].map((key) => {
+    const [head, id] = key.includes(':') ? key.split(':') : ['ou-u', key];
+    return { key, id, what: head === 'v' ? 'meaning' : head.replace('-', '/'), ...score([key]) };
+  }).filter((r) => r.right < r.n && getWord(r.id)).sort((a, b) => a.right / a.n - b.right / b.n).slice(0, 12);
 
   return (
     <main className="parent" lang="en">
@@ -92,15 +101,20 @@ export function Parent({ onClose, onChange }: { onClose: () => void; onChange: (
 
       <h2>Results</h2>
       {attempts.length === 0 ? <p>Nothing yet. Results appear after the first puck.</p> : <>
-        <p>{sessions} finished {sessions === 1 ? 'session' : 'sessions'}. Scores count first tries only; guessing gives about 50%.</p>
-        {bySound.map((s) => (
-          <div className="bar" key={s.id}><b className={`s-${s.id}`} lang="fr">{s.id}</b>
-            <span><i className={`s-${s.id}`} style={{ width: `${s.n ? (100 * s.right) / s.n : 0}%` }} /></span>
-            <em>{s.right} of {s.n}</em></div>
-        ))}
-        <h3>Words, hardest first</h3>
-        <ul className="wordlist">{words.map(({ w, n, right }) => (
-          <li key={w.id}><span lang="fr">{withArticle(w)}</span><em>{right} of {n}</em></li>))}</ul>
+        <p>{sessions} finished {sessions === 1 ? 'session' : 'sessions'}.</p>
+        {byUnit.length > 0 && <><h3>Sounds</h3>
+          <p>Right on the first try. Guessing gives about 50%, so look for well above that.</p>
+          {byUnit.map((u) => <div className="barset" key={u.id}>{u.sounds.map((s, i) => (
+            <div className="bar" key={s.id}><b className={`net${i}`} lang="fr">{s.id}</b>
+              <span><i className={`net${i}`} style={{ width: `${s.n ? (100 * s.right) / s.n : 0}%` }} /></span>
+              <em>{s.right} of {s.n}</em></div>))}</div>)}</>}
+        <h3>Vocabulary</h3>
+        <p>“Known” means the review schedule expects the word to be remembered for about a week.</p>
+        <ul className="wordlist themes">{byTheme.map(({ t, met, known }) => (
+          <li key={t.id}><span lang="fr">{t.fr}</span><em>{met} met, {known} known, of {t.words.length}</em></li>))}</ul>
+        {hardest.length > 0 && <><h3>Needs practice</h3>
+          <ul className="wordlist">{hardest.map((r) => (
+            <li key={r.key}><span><span lang="fr">{withArticle(getWord(r.id))}</span> <small>{r.what}</small></span><em>{r.right} of {r.n}</em></li>))}</ul></>}
       </>}
 
       <h2>Device check</h2>
@@ -118,15 +132,17 @@ export function Parent({ onClose, onChange }: { onClose: () => void; onChange: (
       </div>
 
       <h2>Voices</h2>
-      <p>The built-in voice is synthetic and has a France accent. For a Canadian accent, have a fluent speaker record over each clip. Recordings stay on this device and are not part of the backup.</p>
-      <ul className="clips">{clipList.map((c) => (
+      <p>The built-in voice is synthetic and has a France accent. For a Canadian accent, have a fluent speaker record over the clips; the sounds and the words in the net games matter most. Recordings stay on this device and are not part of the backup.</p>
+      {clipGroups.map((g) => (
+        <details key={g.title}><summary lang="fr">{g.title} ({g.clips.length})</summary>
+        <ul className="clips">{g.clips.map((c) => (
         <li key={c.id}><span lang="fr">{c.says}</span>
           <button onClick={() => say(c.id)}>Play</button>
           <button className={busy === c.id ? 'live' : ''} disabled={!canRecord() || (!!busy && busy !== c.id)}
             onClick={() => capture(c.id, async (b) => { await saveOwn(c.id, b); void say(c.id); })}>
             {busy === c.id ? 'Stop' : isOwn(c.id) ? 'Record again' : 'Record'}</button>
           {isOwn(c.id) && <button onClick={async () => { await removeOwn(c.id); redraw((n) => n + 1); }}>Use built-in</button>}
-        </li>))}</ul>
+        </li>))}</ul></details>))}
 
       <h2>Backup</h2>
       <div className="row">

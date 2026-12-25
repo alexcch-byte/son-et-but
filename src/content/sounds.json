@@ -1,0 +1,257 @@
+[
+  {
+    "id": "ou-u",
+    "sounds": [
+      {
+        "id": "ou",
+        "graphemes": [
+          "ou"
+        ],
+        "anchor": "loup",
+        "words": [
+          "loup",
+          "poule",
+          "souris",
+          "hibou",
+          "mouton",
+          "bouche",
+          "kangourou",
+          "fourmi",
+          "rouge",
+          "douche",
+          "loupe",
+          "foulard",
+          "couronne",
+          "tambour"
+        ]
+      },
+      {
+        "id": "u",
+        "graphemes": [
+          "u"
+        ],
+        "anchor": "lune",
+        "words": [
+          "lune",
+          "tortue",
+          "fusee",
+          "mur",
+          "voiture",
+          "cactus",
+          "plume",
+          "laitue",
+          "autobus",
+          "luge",
+          "tulipe",
+          "ambulance",
+          "lunettes",
+          "but"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oi-ou",
+    "sounds": [
+      {
+        "id": "oi",
+        "graphemes": [
+          "oi"
+        ],
+        "anchor": "poisson",
+        "words": [
+          "poisson",
+          "voiture",
+          "poire",
+          "etoile",
+          "doigt",
+          "oiseau",
+          "croissant",
+          "miroir",
+          "toilette",
+          "noir"
+        ]
+      },
+      {
+        "id": "ou",
+        "graphemes": [
+          "ou"
+        ],
+        "anchor": "loup",
+        "words": [
+          "loup",
+          "poule",
+          "souris",
+          "hibou",
+          "mouton",
+          "bouche",
+          "fourmi",
+          "rouge",
+          "douche",
+          "ours"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "on-an",
+    "sounds": [
+      {
+        "id": "on",
+        "graphemes": [
+          "on",
+          "om"
+        ],
+        "anchor": "lion",
+        "words": [
+          "lion",
+          "mouton",
+          "avion",
+          "ballon",
+          "cochon",
+          "crayon",
+          "maison",
+          "savon",
+          "citron",
+          "papillon",
+          "poisson",
+          "dragon",
+          "camion",
+          "bonbon",
+          "melon",
+          "violon"
+        ]
+      },
+      {
+        "id": "an",
+        "graphemes": [
+          "an",
+          "am",
+          "en",
+          "em"
+        ],
+        "anchor": "dent",
+        "words": [
+          "dent",
+          "jambe",
+          "orange",
+          "elephant",
+          "serpent",
+          "ambulance",
+          "gants",
+          "croissant",
+          "langue",
+          "manteau",
+          "sandwich",
+          "tambour",
+          "plante",
+          "volcan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "in-an",
+    "sounds": [
+      {
+        "id": "in",
+        "graphemes": [
+          "in",
+          "im",
+          "ain",
+          "ein"
+        ],
+        "anchor": "lapin",
+        "words": [
+          "lapin",
+          "requin",
+          "poussin",
+          "dauphin",
+          "train",
+          "pain",
+          "main",
+          "sapin",
+          "patin",
+          "raisin",
+          "pinceau",
+          "singe",
+          "bain",
+          "medecin"
+        ]
+      },
+      {
+        "id": "an",
+        "graphemes": [
+          "an",
+          "am",
+          "en",
+          "em"
+        ],
+        "anchor": "dent",
+        "words": [
+          "dent",
+          "jambe",
+          "orange",
+          "elephant",
+          "serpent",
+          "gants",
+          "croissant",
+          "langue",
+          "manteau",
+          "tambour",
+          "plante",
+          "volcan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ch-j",
+    "sounds": [
+      {
+        "id": "ch",
+        "graphemes": [
+          "ch"
+        ],
+        "anchor": "chat",
+        "words": [
+          "chat",
+          "chien",
+          "cheval",
+          "vache",
+          "cochon",
+          "bouche",
+          "chemise",
+          "chapeau",
+          "douche",
+          "chaise",
+          "champignon",
+          "chandail"
+        ]
+      },
+      {
+        "id": "j",
+        "graphemes": [
+          "j",
+          "g"
+        ],
+        "anchor": "girafe",
+        "words": [
+          "jambe",
+          "girafe",
+          "singe",
+          "orange",
+          "fromage",
+          "luge",
+          "neige",
+          "nuage",
+          "plage",
+          "bougie",
+          "rouge",
+          "jaune",
+          "horloge"
+        ]
+      }
+    ]
+  }
+]

@@ -1,14 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { unit, type Word } from './lib/content';
+import { getWord, type SoundUnit, type Theme, type Word } from './lib/content';
 import { preload, say } from './lib/audio';
-import { db, safe } from './lib/db';
-import { pickSession } from './lib/scheduler';
+import { db, safe, type CardRow } from './lib/db';
+import { pickSounds, pickVocab, type SoundTurn, type VocabTurn } from './lib/scheduler';
+import { Choose } from './components/Choose';
 import { Game } from './components/Game';
+import { Vocab } from './components/Vocab';
 import { Speak } from './components/Speak';
 import { Parent } from './components/Parent';
 import { Icon, Jersey } from './components/parts';
 
-type Screen = 'home' | 'game' | 'speak' | 'done' | 'parent';
+type Screen = 'home' | 'choose' | 'play' | 'speak' | 'done' | 'parent';
+type Session =
+  | { kind: 'sounds'; unit: SoundUnit; turns: SoundTurn[] }
+  | { kind: 'words'; fresh: string[]; turns: VocabTurn[] };
 
 /** Opens the parent screen after a 1.5 s hold, so a stray tap does nothing. */
 function HoldButton({ onHeld }: { onHeld: () => void }) {
@@ -26,7 +31,9 @@ function HoldButton({ onHeld }: { onHeld: () => void }) {
 
 export function App() {
   const [screen, setScreen] = useState<Screen>('home');
-  const [words, setWords] = useState<Word[]>([]);
+  const [session, setSession] = useState<Session>();
+  const [toSay, setToSay] = useState<Word[]>([]);
+  const [starting, setStarting] = useState(false);
   const [team, setTeam] = useState(0);
   const [silent, setSilent] = useState(false);
 
@@ -39,26 +46,45 @@ export function App() {
     return () => removeEventListener('sound-failed', failed);
   }, []);
 
-  async function start() {
+  function open() {
     setSilent(false);
-    const hello = say('allons-y'); // Runs inside the tap, which is what unlocks sound.
+    void say('allons-y', 'choisis'); // Runs inside the tap, which is what unlocks sound.
     void navigator.storage?.persist?.().catch(() => false);
-    const rows = await safe(() => db.cards.toArray(), []);
-    setWords(pickSession(unit.words, rows));
-    await hello;
-    setScreen('game');
+    setScreen('choose');
   }
+  async function start(plan: (rows: CardRow[]) => { session: Session; toSay: string[] }, ...hello: string[]) {
+    if (starting) return;
+    setStarting(true);
+    const said = say(...hello);
+    const next = plan(await safe(() => db.cards.toArray(), []));
+    await said;
+    setStarting(false);
+    setSession(next.session);
+    setToSay(next.toSay.map(getWord));
+    setScreen('play');
+  }
+  const startSounds = (unit: SoundUnit) => start((rows) => {
+    const turns = pickSounds(unit, rows);
+    return { session: { kind: 'sounds', unit, turns }, toSay: unit.sounds.map((s) => turns.find((t) => t.sound === s.id)!.word) };
+  }, ...unit.sounds.map((s) => `son-${s.id}`));
+  const startTheme = (theme: Theme) => start((rows) => {
+    const { fresh, turns } = pickVocab(theme, rows);
+    return { session: { kind: 'words', fresh, turns }, toSay: [...new Set([...fresh, ...turns.map((t) => t.word)])].slice(0, 2) };
+  }, `theme-${theme.id}`);
   async function finishGame(firstTry: number) {
     setTeam((n) => n + 1);
     setScreen('speak');
-    await safe(() => db.sessions.add({ at: Date.now(), firstTry, total: words.length }), 0);
+    await safe(() => db.sessions.add({ at: Date.now(), firstTry, total: session?.turns.length ?? 0 }), 0);
   }
 
   const alert = silent && <p className="silent" role="alert" lang="en">No sound came out. Check the volume, or open this page in Chrome or Safari.</p>;
   if (screen === 'parent') return <Parent onClose={() => setScreen('home')} onChange={countTeam} />;
-  if (screen === 'game') return <>{alert}<Game words={words} onDone={finishGame} onQuit={() => setScreen('home')} /></>;
+  if (screen === 'choose') return <>{alert}<Choose onSounds={startSounds} onTheme={startTheme} onQuit={() => setScreen('home')} /></>;
+  if (screen === 'play' && session) return <>{alert}{session.kind === 'sounds'
+    ? <Game unit={session.unit} turns={session.turns} onDone={finishGame} onQuit={() => setScreen('choose')} />
+    : <Vocab fresh={session.fresh} turns={session.turns} onDone={finishGame} onQuit={() => setScreen('choose')} />}</>;
   if (screen === 'speak') return <>{alert}<Speak
-    words={unit.sounds.map((s) => words.find((w) => w.sound === s.id)!)}
+    words={toSay}
     onDone={() => { setScreen('done'); void say('bravo'); }} /></>;
 
   const done = screen === 'done';
@@ -73,7 +99,7 @@ export function App() {
       </div>
       {done
         ? <button className="start plain" onClick={() => setScreen('home')}>C’est fini pour aujourd’hui</button>
-        : <button className="start" onClick={start}><Icon name="play" />Allons-y !</button>}
+        : <button className="start" onClick={open}><Icon name="play" />Allons-y !</button>}
       {!done && <HoldButton onHeld={() => setScreen('parent')} />}
     </main>
   );

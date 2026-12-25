@@ -3,6 +3,7 @@
 pip install piper-tts soundfile numpy   (and ffmpeg on PATH)
 Voice: fr_FR-siwis-medium (.onnx and .onnx.json), from Piper or the sherpa-onnx "tts-models" release.
 Usage: python scripts/make_audio.py <path-to-fr_FR-siwis-medium.onnx> [id ...]
+Without ids it makes only the clips that are missing. --ipa prints pronunciations instead.
 Text inside [[ ]] is raw IPA.
 """
 import json, pathlib, subprocess, sys, tempfile
@@ -11,20 +12,46 @@ from piper import PiperVoice, SynthesisConfig
 
 root = pathlib.Path(__file__).resolve().parent.parent
 voice, only = PiperVoice.load(sys.argv[1]), set(sys.argv[2:])
-unit = json.loads((root / "src/content/sounds-ou-u.json").read_text(encoding="utf-8"))
+content = lambda name: json.loads((root / f"src/content/{name}.json").read_text(encoding="utf-8"))
+
+# Sounds on their own, as IPA.
+SOUNDS = {"ou": "ˈuː", "u": "ˈyː", "oi": "ˈwaː", "on": "ˈɔ̃ː", "an": "ˈɑ̃ː", "in": "ˈɛ̃ː", "ch": "ʃˈəː", "j": "ʒˈəː"}
+
+# Clips the voice's own French rules get wrong. Run --ipa and read the list after adding words.
+FIXES = {"allons-y": "alɔ̃zˈi", "pizza": "la pidzˈa", "basketball": "lə baskɛtbˈɔl", "baseball": "lə bɛzbˈɔl"}
+
+
+def spoken(w):
+    text = "".join(w["graphemes"])
+    return text if not w["article"] else w["article"] + text if w["article"] == "l'" else f"{w['article']} {text}"
+
 
 # id -> (text, length_scale); a larger length_scale is slower
-clips = {f"son-{s['id']}": ({"ou": "[[ˈuː]].", "u": "[[ˈyː]]."}[s["id"]], 1.8) for s in unit["sounds"]}
-clips |= {w["id"]: (f"{w['article']} {''.join(w['graphemes'])}.", 1.2) for w in unit["words"]}
-clips |= {p["id"]: (p["fr"], 1.1) for p in unit["phrases"]}
+clips = {f"son-{s['id']}": (f"[[{SOUNDS[s['id']]}]].", 1.8) for u in content("sounds") for s in u["sounds"]}
+clips |= {w["id"]: (f"{spoken(w)}.", 1.2) for w in content("words")}
+clips |= {f"theme-{t['id']}": (f"{t['fr']}.", 1.1) for t in content("themes")}
+clips |= {p["id"]: (p["fr"], 1.1) for p in content("phrases")}
+clips |= {cid: (f"[[{ipa}]].", clips[cid][1]) for cid, ipa in FIXES.items()}
+assert len(clips) == len(content("words")) + len(content("themes")) + len(content("phrases")) + len(SOUNDS), "clip ids collide"
+
+if "--ipa" in sys.argv:  # Print how each clip will be said, without making audio.
+    for cid, (text, _) in clips.items():
+        print(cid, "".join(sum(voice.phonemize(text), [])))
+    sys.exit()
 
 for cid, (text, scale) in clips.items():
-    if only and cid not in only:
+    if cid not in only if only else (root / f"src/audio/{cid}.mp3").exists():
         continue
     cfg = SynthesisConfig(length_scale=scale, noise_scale=0.3, noise_w_scale=0.3)
     x = np.concatenate([c.audio_float_array for c in voice.synthesize(text, syn_config=cfg)])
     rate = voice.config.sample_rate
     loud = np.flatnonzero(np.abs(x) > 0.02 * np.abs(x).max())
+    if cid.startswith("son-"):  # The voice adds a murmur after a sound said alone: fade it out.
+        level = np.convolve(np.abs(x), np.ones(600) / 600, "same")
+        end = np.flatnonzero(level > 0.35 * level.max())[-1]
+        fade = int(0.05 * rate)
+        x = x[: end + fade] * np.concatenate([np.ones(end), np.linspace(1, 0, fade)])[: len(x)]
+        loud = loud[loud < len(x)]
     pad = int(0.08 * rate)
     x = x[max(0, loud[0] - pad): loud[-1] + 2 * pad]
     x = np.concatenate([x * (0.85 / np.abs(x).max()), np.zeros(pad, np.float32)])

@@ -1,0 +1,12 @@
+[
+  {"id": "allons-y", "fr": "Allons-y !", "en": "Let's go!"},
+  {"id": "quel-filet", "fr": "Dans quel filet ?", "en": "Listen to the word. Tap the net with the sound you hear."},
+  {"id": "et-le-but", "fr": "Et le but !", "en": "Goal!"},
+  {"id": "ecoute-encore", "fr": "Écoute encore.", "en": "Listen again."},
+  {"id": "a-toi", "fr": "À toi de parler !", "en": "Your turn to speak. Tap the microphone and say the word."},
+  {"id": "bravo", "fr": "Bravo ! Tu as fini.", "en": "Well done! You're finished for today."},
+  {"id": "choisis", "fr": "Choisis un jeu !", "en": "Choose a game. The top row is sounds, the others are words."},
+  {"id": "mot-nouveau", "fr": "Un mot nouveau !", "en": "A new word. Listen, say it, then tap the arrow."},
+  {"id": "quelle-image", "fr": "Touche la bonne image !", "en": "Listen to the word, then tap the matching picture."},
+  {"id": "super", "fr": "Super !", "en": "Great!"}
+]

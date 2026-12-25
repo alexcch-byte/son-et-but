@@ -3,7 +3,7 @@ import { phrase, type Word } from '../lib/content';
 import { playBlob, say, stop } from '../lib/audio';
 import { db, safe } from '../lib/db';
 import { canRecord, record, type Recording } from '../lib/recorder';
-import { Icon, Round, Written } from './parts';
+import { Icon, Picture, Round, Written } from './parts';
 
 /** Say it, hear it back, decide together. Nothing here grades pronunciation. */
 export function Speak({ words, onDone }: { words: Word[]; onDone: () => void }) {
@@ -56,7 +56,7 @@ export function Speak({ words, onDone }: { words: Word[]; onDone: () => void }) 
       </header>
       <section className="centre">
         <button key={word.id} className="puck" aria-label="Écouter le modèle" onClick={() => state !== 'recording' && say(word.id)}>
-          <span className="picture" aria-hidden="true">{word.picture}</span>
+          <Picture of={word.picture} />
           <span className="listen"><Icon name="speaker" /></span>
         </button>
         <p className="caption"><Written word={word} /></p>

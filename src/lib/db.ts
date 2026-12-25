@@ -1,7 +1,9 @@
 import Dexie, { type Table } from 'dexie';
 import type { Card } from 'ts-fsrs';
+import { review } from './scheduler';
 
 export interface CardRow { id: string; card: Card }
+/** wordId is a key from soundKey or vocabKey. Speech and Clip use plain word ids. */
 export interface Attempt { id?: number; wordId: string; at: number; misses: number }
 export interface Session { id?: number; at: number; firstTry: number; total: number }
 export interface Speech { id?: number; wordId: string; at: number; ok: boolean }
@@ -32,6 +34,13 @@ export async function safe<T>(work: () => Promise<T>, fallback: T): Promise<T> {
     return fallback;
   }
 }
+
+/** Records a first answer: the review schedule moves on and the attempt is logged. */
+export const saveAnswer = (key: string, misses: number) => safe(async () => {
+  const row = await db.cards.get(key);
+  await db.cards.put({ id: key, card: review(row?.card, misses) });
+  await db.attempts.add({ wordId: key, at: Date.now(), misses });
+}, undefined);
 
 export async function exportProgress() {
   return JSON.stringify({

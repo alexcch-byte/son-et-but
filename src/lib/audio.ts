@@ -1,7 +1,10 @@
+import { wordById } from './content';
 import { db, safe } from './db';
 
-const files = import.meta.glob<string>('../audio/*.mp3', { eager: true, query: '?url', import: 'default' });
-const builtIn = new Map(Object.entries(files).map(([p, url]) => [p.split('/').pop()!.slice(0, -4), url]));
+import { clips } from 'virtual:clips';
+
+/** Clip id to its file address, or to base64 MP3 data in the single-file build. */
+const builtIn = new Map(Object.entries(clips));
 export const builtInClips = [...builtIn.keys()];
 
 const sources = new Map<string, string>();
@@ -14,7 +17,9 @@ const loading = new Map<string, Promise<string | undefined>>();
  */
 async function load(id: string): Promise<string | undefined> {
   const url = builtIn.get(id);
-  if (!url || url.startsWith('data:')) return url;
+  if (!url) return undefined;
+  if (import.meta.env.MODE === 'single')
+    return URL.createObjectURL(new Blob([Uint8Array.from(atob(url), (c) => c.charCodeAt(0))], { type: 'audio/mpeg' }));
   try {
     const r = await fetch(url);
     if (!r.ok) throw new Error(String(r.status));
@@ -36,7 +41,8 @@ async function source(id: string): Promise<string | undefined> {
 
 export async function preload() {
   for (const c of await safe(() => db.clips.toArray(), [])) useOwn(c.id, new Blob([c.data], { type: c.type }));
-  await Promise.all(builtInClips.map(source));
+  // The service worker already keeps every clip for offline use; this only warms the common ones.
+  await Promise.all(builtInClips.filter((id) => id.startsWith('son-') || !wordById.has(id)).map(source));
 }
 
 function useOwn(id: string, blob: Blob) {
@@ -88,6 +94,7 @@ function playUrl(url: string): Promise<boolean> {
 export async function say(...ids: string[]): Promise<boolean> {
   stop();
   const mine = turn;
+  ids.forEach((id) => void source(id));
   for (const id of ids) {
     const url = await source(id);
     if (mine !== turn) return true;

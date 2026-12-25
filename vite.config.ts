@@ -1,7 +1,25 @@
-import { defineConfig } from 'vite';
+import { readdirSync, readFileSync } from 'node:fs';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+
+/** Provides every voice clip by id: as files normally, as base64 inside the single-file build. */
+function clips(single: boolean): Plugin {
+  const dir = 'src/audio';
+  const ids = readdirSync(dir).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4));
+  return {
+    name: 'clips',
+    resolveId: (id) => (id === 'virtual:clips' ? '\0clips' : undefined),
+    load(id) {
+      if (id !== '\0clips') return;
+      if (single)
+        return `export const clips = ${JSON.stringify(Object.fromEntries(ids.map((i) => [i, readFileSync(`${dir}/${i}.mp3`, 'base64')])))}`;
+      return ids.map((i, n) => `import c${n} from '/${dir}/${i}.mp3?no-inline';`).join('\n') +
+        `\nexport const clips = {${ids.map((i, n) => `${JSON.stringify(i)}: c${n}`).join(',')}};`;
+    },
+  };
+}
 
 // "single" mode makes one self-contained HTML file for previews: no service worker.
 export default defineConfig(({ mode }) => ({
@@ -9,6 +27,7 @@ export default defineConfig(({ mode }) => ({
   build: { outDir: mode === 'single' ? 'dist-single' : 'dist', emptyOutDir: true },
   plugins: [
     react(),
+    clips(mode === 'single'),
     mode === 'single'
       ? viteSingleFile()
       : VitePWA({

@@ -1,53 +1,96 @@
-import raw from '../content/sounds-ou-u.json';
+import rawWords from '../content/words.json';
+import rawSounds from '../content/sounds.json';
+import rawThemes from '../content/themes.json';
+import rawPhrases from '../content/phrases.json';
 
-export type SoundId = 'ou' | 'u';
 export interface Word {
   id: string;
-  sound: SoundId;
+  /** le, la, l' or les. Empty only for numbers. */
   article: string;
   graphemes: string[];
   picture: string;
   en: string;
+  /** Given where the article hides it (l', les). */
+  gender?: string;
 }
-export interface Unit {
-  id: string;
-  version: number;
-  sounds: { id: SoundId; anchor: string }[];
-  words: Word[];
-  phrases: { id: string; fr: string; en: string }[];
-}
+export interface Sound { id: string; graphemes: string[]; anchor: string; words: string[] }
+export interface SoundUnit { id: string; sounds: Sound[] }
+export interface Theme { id: string; fr: string; en: string; picture: string; words: string[]; confusable: string[][] }
+export interface Content { words: Word[]; units: SoundUnit[]; themes: Theme[] }
 
-export const unit = raw as Unit;
-export const wordById = new Map(unit.words.map((w) => [w.id, w]));
+export const words = rawWords as Word[];
+export const units = rawSounds as SoundUnit[];
+export const themes = rawThemes as Theme[];
+export const phrases = rawPhrases as { id: string; fr: string; en: string }[];
+
+export const wordById = new Map(words.map((w) => [w.id, w]));
+export const getWord = (id: string) => wordById.get(id)!;
 export const spelling = (w: Word) => w.graphemes.join('');
 export const withArticle = (w: Word) =>
-  w.article.endsWith("'") ? w.article + spelling(w) : `${w.article} ${spelling(w)}`;
-export const phrase = (id: string) => unit.phrases.find((p) => p.id === id)!;
+  !w.article ? spelling(w) : w.article.endsWith("'") ? w.article + spelling(w) : `${w.article} ${spelling(w)}`;
+export const phrase = (id: string) => phrases.find((p) => p.id === id)!;
+
+/**
+ * The same word is tracked separately for its sound in each unit and for its meaning.
+ * The first unit keeps bare word ids, so progress saved by version 0.1 still counts.
+ */
+export const soundKey = (unit: string, word: string) => (unit === 'ou-u' ? word : `${unit}:${word}`);
+export const vocabKey = (word: string) => `v:${word}`;
 
 /** Content rules. Run by the tests, so a broken word list fails the build. */
-export function contentErrors(u: Unit): string[] {
+export function contentErrors({ words, units, themes }: Content): string[] {
   const errors: string[] = [];
-  const seen = new Set<string>();
-  const sounds = u.sounds.map((s) => s.id);
-  for (const w of u.words) {
-    if (seen.has(w.id)) errors.push(`${w.id}: duplicate id`);
-    seen.add(w.id);
-    if (!w.graphemes.includes(w.sound)) errors.push(`${w.id}: has no "${w.sound}"`);
-    for (const other of sounds)
-      if (other !== w.sound && w.graphemes.includes(other))
-        errors.push(`${w.id}: also contains "${other}", so both nets would be right`);
-    // "une" contains the u sound, which would give away or spoil the answer.
-    if (!['le', 'la', "l'"].includes(w.article))
-      errors.push(`${w.id}: article must be le, la or l', got "${w.article}"`);
+  const byId = new Map(words.map((w) => [w.id, w]));
+  if (byId.size !== words.length) errors.push('two words share an id');
+  for (const w of words) {
+    if (!['le', 'la', "l'", 'les', ''].includes(w.article)) errors.push(`${w.id}: unexpected article "${w.article}"`);
+    if (['les', "l'"].includes(w.article) && !['m', 'f'].includes(w.gender ?? '')) errors.push(`${w.id}: needs a gender`);
+    if (!w.article && !themes.find((t) => t.id === 'nombres')?.words.includes(w.id)) errors.push(`${w.id}: needs an article`);
+    if (!themes.some((t) => t.words.includes(w.id))) errors.push(`${w.id}: is in no theme`);
   }
-  for (const s of u.sounds)
-    if (!seen.has(s.anchor)) errors.push(`${s.id}: anchor "${s.anchor}" is not a word`);
+  for (const u of units) {
+    for (const s of u.sounds) {
+      const others = u.sounds.filter((o) => o !== s).flatMap((o) => o.graphemes);
+      if (!s.words.includes(s.anchor)) errors.push(`${u.id}/${s.id}: anchor "${s.anchor}" is not one of its words`);
+      if (new Set(s.words).size < 8) errors.push(`${u.id}/${s.id}: needs at least 8 words`);
+      for (const id of s.words) {
+        const w = byId.get(id);
+        if (!w) { errors.push(`${u.id}: no word "${id}"`); continue; }
+        if (!w.graphemes.some((g) => s.graphemes.includes(g))) errors.push(`${u.id}/${id}: has no "${s.id}"`);
+        if (w.graphemes.some((g) => others.includes(g))) errors.push(`${u.id}/${id}: both nets would be right`);
+        // "un" and "une" contain target sounds themselves, so only definite articles are used.
+        if (!w.article) errors.push(`${u.id}/${id}: needs an article`);
+      }
+    }
+  }
+  for (const t of themes) {
+    const seen = new Set<string>();
+    for (const id of t.words) {
+      const w = byId.get(id);
+      if (!w) { errors.push(`${t.id}: no word "${id}"`); continue; }
+      if (seen.has(w.picture)) errors.push(`${t.id}/${id}: picture is used twice in this theme`);
+      seen.add(w.picture);
+      if (t.words.length - confusableWith(t, id).size < 4) errors.push(`${t.id}/${id}: too few clear wrong answers`);
+    }
+    for (const id of t.confusable.flat()) if (!t.words.includes(id)) errors.push(`${t.id}: confusable "${id}" is not in the theme`);
+  }
   return errors;
 }
 
-/** Every clip the app can play: id and what is said. */
-export const clipList = [
-  ...unit.sounds.map((s) => ({ id: `son-${s.id}`, says: `« ${s.id} » (the sound alone)` })),
-  ...unit.words.map((w) => ({ id: w.id, says: withArticle(w) })),
-  ...unit.phrases.map((p) => ({ id: p.id, says: p.fr })),
-];
+/** The word itself and any whose picture could also be a right answer (an owl is a bird too). */
+export function confusableWith(t: Theme, id: string): Set<string> {
+  return new Set([id, ...t.confusable.filter((g) => g.includes(id)).flat()]);
+}
+
+const soundIds = [...new Set(units.flatMap((u) => u.sounds.map((s) => s.id)))];
+/** Every clip the app can play, grouped for the parent screen. A word in two themes is listed once. */
+export const clipGroups = (() => {
+  const seen = new Set<string>();
+  return [
+    { title: 'Sounds', clips: soundIds.map((s) => ({ id: `son-${s}`, says: `« ${s} » (the sound alone)` })) },
+    { title: 'Instructions and theme names', clips: [
+      ...phrases.map((p) => ({ id: p.id, says: p.fr })), ...themes.map((t) => ({ id: `theme-${t.id}`, says: t.fr }))] },
+    ...themes.map((t) => ({ title: t.fr, clips: t.words.filter((w) => !seen.has(w) && seen.add(w))
+      .map((w) => ({ id: w, says: withArticle(getWord(w)) })) })),
+  ];
+})();

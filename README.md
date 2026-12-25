@@ -1,6 +1,11 @@
 # Son et but !
 
-A French sound game for early readers in French immersion. The player hears a word and shoots the puck into the net with the sound they hear, *ou* or *u*, then says two words aloud. One session is ten pucks, then it stops.
+A French sound game for early readers in French immersion. It has two games:
+
+- **Les sons:** hear a word and shoot the puck into the net with the sound you hear. Five pairs: ou/u, oi/ou, on/an, in/an, ch/j.
+- **Les mots:** meet up to four new words, then hear a word and find its picture. 225 words in 14 themes, from farm animals to numbers up to 20.
+
+Each session is eight or ten questions and two words said aloud, then it stops. Missed words come back sooner.
 
 It is a web app that installs to the home screen and works offline. There are no accounts, ads or tracking, and progress stays on the device.
 
