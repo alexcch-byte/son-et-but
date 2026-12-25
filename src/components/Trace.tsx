@@ -30,7 +30,7 @@ export function Trace({ theme }: { theme: Theme }) {
         <button key={x} className={x === id ? 'on' : ''} aria-pressed={x === id} onClick={() => { setId(x); void say(x); }}><Picture of={getWord(x).picture} />{spelling(getWord(x))}</button>))}</div>
       <div className="paper">
         <div className="sheet">
-          <svg viewBox="0 0 1200 420" aria-hidden="true"><path className="guide" d="M0 132H1200M0 330H1200" /><path className="guide dash" d="M0 172H1200" />
+          <svg viewBox="0 0 1200 420" aria-hidden="true"><path className="guide" d="M0 132H1200M0 330H1200" /><path className="guide dash" d="M0 205H1200" />
             {ghost && <text x="600" y="330" textAnchor="middle" fontSize="250" {...(spelling(w).length > 7 && { textLength: 1100, lengthAdjust: 'spacingAndGlyphs' })}>{spelling(w)}</text>}</svg>
           <canvas ref={canvas} width="1200" height="420" aria-label={`Trace le mot ${spelling(w)}`}
             onPointerDown={(e) => draw(e, true)} onPointerMove={(e) => draw(e, false)} onPointerUp={end} onPointerCancel={end} />
