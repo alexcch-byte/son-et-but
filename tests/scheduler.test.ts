@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { confusableWith, soundKey, themes, units, vocabKey } from '../src/lib/content';
+import { makeMaze } from '../src/lib/maze';
+import { countStars, missionDone, noProgress, team, toReview } from '../src/lib/progress';
 import { isKnown, pickSounds, pickVocab, review } from '../src/lib/scheduler';
 
 const now = new Date('2027-01-10T17:00:00Z');
@@ -36,7 +38,7 @@ describe('vocabulary sessions', () => {
         expect(q.choices.filter((c) => confusableWith(t, q.word).has(c))).toEqual([q.word]);
         if (n) expect(q.word).not.toBe(turns[n - 1].word);
       });
-      expect(turns.filter((q) => q.first).map((q) => q.word).sort()).toEqual([...fresh].sort());
+expect(new Set(turns.map((q) => q.word))).toEqual(new Set(fresh));
     }
   });
   it('introduces new words in list order', () => {
@@ -60,4 +62,35 @@ describe('review', () => {
     expect(isKnown(review(once, 0, later))).toBe(true);
     expect(+review(once, 1, later).due).toBeLessThan(+review(once, 0, later).due);
   });
+});
+
+describe('progress', () => {
+  const a = (wordId: string, misses: number) => ({ wordId, misses, at: +now });
+  it('keeps a missed word on the review list until it is right twice', () => {
+    expect(toReview([a('v:chat', 1)])).toEqual(['chat']);
+    expect(toReview([a('v:chat', 1), a('v:chat', 0)])).toEqual(['chat']);
+    expect(toReview([a('v:chat', 1), a('v:chat', 0), a('v:chat', 0)])).toEqual([]);
+    expect(toReview([a('v:chat', 1), a('v:chat', 0), a('v:chat', 1), a('v:chat', 0), a('loup', 1)])).toEqual(['chat']);
+  });
+  it('counts stars and teammates from history saved by earlier versions', () => {
+    const old = { ...noProgress, attempts: Array.from({ length: 23 }, () => a('loup', 0)), sessions: [{ at: +now, firstTry: 9, total: 10 }] };
+    expect(countStars(old)).toBe(26);
+    expect(team.filter((t) => t.has(old)).map((t) => t.name)).toEqual(['le manchot', 'l’écureuil']);
+  });
+  it('knows whether today’s mission is done', () => {
+    const s = [{ at: +now, firstTry: 5, total: 9, game: 'mission' }];
+    expect(missionDone(s, now)).toBe(true);
+    expect(missionDone(s, new Date(+now + day))).toBe(false);
+  });
+});
+
+it('makes mazes whose way through has no walls', () => {
+  for (let i = 0; i < 50; i++) {
+    const { cells, path } = makeMaze();
+    expect(path.at(-1)).toEqual([4, 3]);
+    path.slice(1).forEach(([c, r], k) => {
+      const [pc, pr] = path[k];
+      expect(cells[pr][pc][c > pc ? 'e' : c < pc ? 'w' : r > pr ? 's' : 'n']).toBe(false);
+    });
+  }
 });

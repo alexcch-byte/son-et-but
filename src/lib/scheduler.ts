@@ -39,32 +39,33 @@ export function pickSounds(unit: SoundUnit, rows: CardRow[], size = 10, now = ne
       .slice(0, Math.floor(size / unit.sounds.length)).map((word) => ({ word, sound: s.id }))), random);
 }
 
-export interface VocabTurn { word: string; choices: string[]; first: boolean }
+export interface VocabTurn { word: string; choices: string[] }
 
-/**
- * Up to four new words are shown first, then eight questions mix them with older ones.
- * With few words to ask, each comes round again rather than the session getting harder.
- */
+/** One question: the word and three pictures from its theme that can't also be right. */
+export function askWord(theme: Theme, word: string, prefer: (id: string) => boolean = () => true, random = Math.random): VocabTurn {
+  const clash = confusableWith(theme, word);
+  const wrong = shuffle(theme.words, random).filter((w) => !clash.has(w))
+    .sort((a, b) => Number(prefer(b)) - Number(prefer(a))).slice(0, 3);
+  return { word, choices: shuffle([word, ...wrong], random) };
+}
+
+/** Fills n places from the items, going round again as needed, never the same one twice running. */
+export function goRound<T>(items: T[], n: number, random = Math.random): T[] {
+  const out: T[] = [];
+  while (out.length < n) {
+    let round = shuffle(items, random);
+    if (items.length > 1 && round[0] === out.at(-1)) round = [...round.slice(1), round[0]];
+    out.push(...round);
+  }
+  return out.slice(0, n);
+}
+
+/** Up to four new words, introduced in the theme's own order, mixed with older ones that are due. */
 export function pickVocab(theme: Theme, rows: CardRow[], size = 8, maxNew = 4, now = new Date(), random = Math.random) {
   const { order, isNew } = byNeed(theme.words, vocabKey, rows, now, random);
-  // New words come in the order the theme lists them, so 1 to 4 before 18.
   const fresh = theme.words.filter(isNew).slice(0, maxNew);
   const old = order.filter((w) => !isNew(w)).slice(0, size - fresh.length);
-  const chosen = [...fresh, ...old];
-  const asked: string[] = [];
-  while (asked.length < size) {
-    let round = shuffle(chosen, random);
-    if (round[0] === asked.at(-1)) round = [...round.slice(1), round[0]];
-    asked.push(...round);
-  }
-  const turns: VocabTurn[] = asked.slice(0, size).map((word, i) => {
-    const clash = confusableWith(theme, word);
-    const wrong: string[] = [];
-    // Words he has met make better wrong answers than ones he hasn't.
-    const pool = shuffle(theme.words, random).sort((a, b) =>
-      Number(isNew(a) && !fresh.includes(a)) - Number(isNew(b) && !fresh.includes(b)));
-    for (const w of pool) if (wrong.length < 3 && !clash.has(w)) wrong.push(w);
-    return { word, choices: shuffle([word, ...wrong], random), first: asked.indexOf(word) === i };
-  });
-  return { fresh, turns };
+  // Words he has met make better wrong answers than ones he hasn't.
+  const met = (w: string) => !isNew(w) || fresh.includes(w);
+  return { fresh, turns: goRound([...fresh, ...old], size, random).map((w) => askWord(theme, w, met, random)) };
 }

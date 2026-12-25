@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { clipGroups, getWord, soundKey, themes, units, vocabKey, withArticle } from '../lib/content';
 import { isOwn, playBlob, removeOwn, say, saveOwn, stop } from '../lib/audio';
 import { clearProgress, db, exportProgress, importProgress, safe, type Attempt, type CardRow } from '../lib/db';
+import { countStars, loadProgress } from '../lib/progress';
 import { isKnown } from '../lib/scheduler';
+import { change, useSettings } from '../lib/settings';
 import { canRecord, record, type Recording } from '../lib/recorder';
 
 type Check = [name: string, state: 'ok' | 'no' | 'unknown', detail: string];
@@ -21,13 +23,16 @@ async function deviceChecks(): Promise<Check[]> {
   ];
 }
 
-export function Parent({ onClose, onChange }: { onClose: () => void; onChange: () => void }) {
+export function Parent({ onClose }: { onClose: () => void }) {
   const [checks, setChecks] = useState<Check[]>([]);
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [cards, setCards] = useState<CardRow[]>([]);
   const [sessions, setSessions] = useState(0);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState('');
+  const { reward } = useSettings();
+  const [treat, setTreat] = useState(reward?.text ?? '');
+  const [stars, setStars] = useState(0);
   const [backup, setBackup] = useState('');
   const [sure, setSure] = useState(false);
   const [, redraw] = useState(0);
@@ -35,6 +40,7 @@ export function Parent({ onClose, onChange }: { onClose: () => void; onChange: (
 
   async function refresh() {
     setChecks(await deviceChecks());
+    setStars(countStars(await loadProgress()));
     setAttempts(await safe(() => db.attempts.toArray(), []));
     setCards(await safe(() => db.cards.toArray(), []));
     setSessions(await safe(() => db.sessions.count(), 0));
@@ -73,7 +79,6 @@ export function Parent({ onClose, onChange }: { onClose: () => void; onChange: (
     try {
       await importProgress(await file.text());
       setNote('Backup restored.');
-      onChange();
       void refresh();
     } catch (e) { setNote(`Not restored: ${(e as Error).message}. Nothing was changed.`); }
   }
@@ -91,12 +96,12 @@ export function Parent({ onClose, onChange }: { onClose: () => void; onChange: (
   });
   const hardest = [...new Set(attempts.map((a) => a.wordId))].map((key) => {
     const [head, id] = key.includes(':') ? key.split(':') : ['ou-u', key];
-    return { key, id, what: head === 'v' ? 'meaning' : head.replace('-', '/'), ...score([key]) };
+    return { key, id, what: head === 'v' ? 'meaning' : head === 'w' ? 'spelling' : head.replace('-', '/'), ...score([key]) };
   }).filter((r) => r.right < r.n && getWord(r.id)).sort((a, b) => a.right / a.n - b.right / b.n).slice(0, 12);
 
   return (
     <main className="parent" lang="en">
-      <header><h1>For parents</h1><button onClick={onClose}>Back to the game</button></header>
+      <header><h1>For parents</h1><button onClick={onClose}>Back to the app</button></header>
       {note && <p className="note" role="status">{note}</p>}
 
       <h2>Results</h2>
@@ -116,6 +121,14 @@ export function Parent({ onClose, onChange }: { onClose: () => void; onChange: (
           <ul className="wordlist">{hardest.map((r) => (
             <li key={r.key}><span><span lang="fr">{withArticle(getWord(r.id))}</span> <small>{r.what}</small></span><em>{r.right} of {r.n}</em></li>))}</ul></>}
       </>}
+
+      <h2>Reward goal</h2>
+      <p>{reward ? `Working towards “${reward.text}”: ${Math.max(0, stars - reward.base)} of ${reward.target} stars.` : 'Pick a real-life treat. A progress bar shows on the team page while stars are earned.'}</p>
+      <div className="row">
+        <input id="treat" value={treat} maxLength={40} placeholder="e.g. a trip for ice cream" aria-label="Reward" onChange={(e) => setTreat(e.target.value)} />
+        {[50, 100, 200, 300].map((n) => <button key={n} disabled={!treat.trim()} onClick={() => change({ reward: { text: treat.trim(), target: n, base: stars } })}>⭐ {n}</button>)}
+        {reward && <button onClick={() => { change({ reward: null }); setTreat(''); }}>Remove goal</button>}
+      </div>
 
       <h2>Device check</h2>
       <ul className="checks">{checks.map(([name, state, detail]) => (
@@ -153,12 +166,11 @@ export function Parent({ onClose, onChange }: { onClose: () => void; onChange: (
           setSure(false);
           await safe(clearProgress, undefined);
           setNote('Progress erased.');
-          onChange();
           void refresh();
         }}>{sure ? 'Tap again to erase all progress' : 'Erase progress'}</button>
       </div>
       {backup && <textarea readOnly rows={4} value={backup} aria-label="Backup text" onFocus={(e) => e.target.select()} />}
-      <p className="credit">Voice: Piper “siwis”, trained on the SIWIS French corpus (University of Edinburgh, CC BY 4.0). Font: Andika, SIL (OFL).</p>
+      <p className="credit">Voice: Piper “siwis”, trained on the SIWIS French corpus (University of Edinburgh, CC BY 4.0). English: Piper “ljspeech” (public domain). Fonts: Andika, SIL, and Baloo 2 (OFL).</p>
     </main>
   );
 }

@@ -3,13 +3,13 @@ import { getWord, phrase, soundKey, type SoundUnit } from '../lib/content';
 import { say, stop } from '../lib/audio';
 import { saveAnswer } from '../lib/db';
 import type { SoundTurn } from '../lib/scheduler';
-import { Icon, Picture, Pucks, Round, Written } from './parts';
+import { Icon, Picture, Pucks, Written } from './parts';
 
 type Phase = 'ask' | 'shoot' | 'goal' | 'rebound';
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export function Game({ unit, turns, onDone, onQuit }: {
-  unit: SoundUnit; turns: SoundTurn[]; onDone: (firstTry: number) => void; onQuit: () => void;
+export function Game({ unit, turns, onDone }: {
+  unit: SoundUnit; turns: SoundTurn[]; onDone: (firstTry: number) => void;
 }) {
   const [at, setAt] = useState(0);
   const [phase, setPhase] = useState<Phase>('ask');
@@ -66,9 +66,9 @@ export function Game({ unit, turns, onDone, onQuit }: {
   }
 
   return (
-    <main className={`rink game ${phase}`}>
+    <div className={`stage rink game ${phase}`}>
       <header>
-        <Round label="Quitter" className="quiet" onClick={onQuit}><Icon name="close" /></Round>
+        <span />
         <Pucks total={turns.length} at={at} filled={phase === 'goal'} />
         <button className="round quiet en" aria-label="Help in English" aria-expanded={help} onClick={() => setHelp(!help)}>EN</button>
       </header>
@@ -98,6 +98,6 @@ export function Game({ unit, turns, onDone, onQuit }: {
           </button>
         ))}
       </div>
-    </main>
+    </div>
   );
 }

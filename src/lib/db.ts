@@ -5,7 +5,8 @@ import { review } from './scheduler';
 export interface CardRow { id: string; card: Card }
 /** wordId is a key from soundKey or vocabKey. Speech and Clip use plain word ids. */
 export interface Attempt { id?: number; wordId: string; at: number; misses: number }
-export interface Session { id?: number; at: number; firstTry: number; total: number }
+/** One finished game. level is `game:theme` or `nets:unit`; older rows have only the counts. */
+export interface Session { id?: number; at: number; firstTry: number; total: number; game?: string; level?: string; stars?: number }
 export interface Speech { id?: number; wordId: string; at: number; ok: boolean }
 /** A voice clip recorded on the parent screen. It replaces the built-in clip. */
 export interface Clip { id: string; type: string; data: ArrayBuffer }
@@ -35,12 +36,24 @@ export async function safe<T>(work: () => Promise<T>, fallback: T): Promise<T> {
   }
 }
 
-/** Records a first answer: the review schedule moves on and the attempt is logged. */
+const changed = () => { dispatchEvent(new Event('progress')); };
+
+/**
+ * Logs an answer and moves the word's review date. Getting a word right again within
+ * ten hours is practice, not proof of memory, so that leaves the date alone.
+ */
 export const saveAnswer = (key: string, misses: number) => safe(async () => {
   const row = await db.cards.get(key);
-  await db.cards.put({ id: key, card: review(row?.card, misses) });
+  const last = row?.card.last_review;
+  if (misses || !last || Date.now() - +last > 10 * 3600_000)
+    await db.cards.put({ id: key, card: review(row?.card, misses) });
   await db.attempts.add({ wordId: key, at: Date.now(), misses });
+  changed();
 }, undefined);
+export const saveSession = (s: Omit<Session, 'id' | 'at'>) =>
+  safe(async () => { await db.sessions.add({ ...s, at: Date.now() }); changed(); }, undefined);
+export const saveSpeech = (wordId: string, ok: boolean) =>
+  safe(async () => { await db.speech.add({ wordId, at: Date.now(), ok }); changed(); }, undefined);
 
 export async function exportProgress() {
   return JSON.stringify({
@@ -69,8 +82,10 @@ export async function importProgress(text: string) {
     await db.sessions.bulkPut(d.sessions);
     await db.speech.bulkPut(d.speech);
   });
+  changed();
 }
 
 export async function clearProgress() {
   await Promise.all([db.cards.clear(), db.attempts.clear(), db.sessions.clear(), db.speech.clear()]);
+  changed();
 }

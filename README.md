@@ -1,11 +1,13 @@
 # Son et but !
 
-A French sound game for early readers in French immersion. It has two games:
+A French learning app for early readers in French immersion. It is laid out like a set of lessons, with French throughout and English one tap away.
 
-- **Les sons:** hear a word and shoot the puck into the net with the sound you hear. Five pairs: ou/u, oi/ou, on/an, in/an, ch/j.
-- **Les mots:** meet up to four new words, then hear a word and find its picture. 225 words in 14 themes, from farm animals to numbers up to 20.
-
-Each session is eight or ten questions and two words said aloud, then it stops. Missed words come back sooner.
+- **14 lessons,** from farm animals to numbers up to 20. Each has words, sentences, a dialogue, actions to act out, words to trace, and practice.
+- **7 games:** sound nets, easy pick, memory, balloons, a maze, word builder and sentence builder.
+- **A daily mission** of about five minutes: words to review, pictures, sounds, then speaking.
+- **Mon équipe:** stars earn a team of animal hockey players. Nothing earned can be lost.
+- **🐢 Slow** plays the French more slowly. **English** shows and says the translation.
+- **🎤 Record** to compare your voice with the model. Recordings are deleted when you close the box.
 
 It is a web app that installs to the home screen and works offline. There are no accounts, ads or tracking, and progress stays on the device.
 
@@ -24,9 +26,10 @@ The microphone, offline mode and installing need HTTPS (or `localhost`). Every p
 
 ## Parent screen
 
-Hold **Parents: hold** on the first screen for 1.5 seconds. It has results, a device check, voice recording, and backup.
+Hold **Parents: hold** at the bottom of a lesson for 1.5 seconds. It has results, a reward goal, a device check, voice recording and backup.
 
 ## Credits
 
 - Placeholder voice: Piper `fr_FR-siwis-medium`, trained on the [SIWIS French corpus](https://datashare.is.ed.ac.uk/handle/10283/2353), University of Edinburgh, CC BY 4.0
-- Font: Andika, SIL, Open Font License
+- English voice: Piper `en_US-ljspeech-medium`, public domain
+- Fonts: Andika (SIL) and Baloo 2, Open Font License

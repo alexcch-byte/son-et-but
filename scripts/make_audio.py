@@ -4,6 +4,7 @@ pip install piper-tts soundfile numpy   (and ffmpeg on PATH)
 Voice: fr_FR-siwis-medium (.onnx and .onnx.json), from Piper or the sherpa-onnx "tts-models" release.
 Usage: python scripts/make_audio.py <path-to-fr_FR-siwis-medium.onnx> [id ...]
 Without ids it makes only the clips that are missing. --ipa prints pronunciations instead.
+With an English voice (en_US-ljspeech-medium) and --english it makes the translations in src/audio/en.
 Text inside [[ ]] is raw IPA.
 """
 import json, pathlib, subprocess, sys, tempfile
@@ -11,14 +12,15 @@ import numpy as np, soundfile as sf
 from piper import PiperVoice, SynthesisConfig
 
 root = pathlib.Path(__file__).resolve().parent.parent
-voice, only = PiperVoice.load(sys.argv[1]), set(sys.argv[2:])
+voice, only = PiperVoice.load(sys.argv[1]), set(sys.argv[2:]) - {"--ipa", "--english"}
 content = lambda name: json.loads((root / f"src/content/{name}.json").read_text(encoding="utf-8"))
 
 # Sounds on their own, as IPA.
 SOUNDS = {"ou": "ˈuː", "u": "ˈyː", "oi": "ˈwaː", "on": "ˈɔ̃ː", "an": "ˈɑ̃ː", "in": "ˈɛ̃ː", "ch": "ʃˈəː", "j": "ʒˈəː"}
 
 # Clips the voice's own French rules get wrong. Run --ipa and read the list after adding words.
-FIXES = {"allons-y": "alɔ̃zˈi", "pizza": "la pidzˈa", "basketball": "lə baskɛtbˈɔl", "baseball": "lə bɛzbˈɔl"}
+FIXES = {"p-corps-3": "me zjˈø sɔ̃ bʁˈœ̃", "a-ecole-2": "asje twˈa", "a-nature-2": "sɑ̃ la flˈœʁ",
+         "d-nombres-1": "kɔ̃bjɛ̃ də ʁɔ̃dˈɛl atˈy", "pizza": "la pidzˈa", "basketball": "lə baskɛtbˈɔl", "baseball": "lə bɛzbˈɔl"}
 
 
 def spoken(w):
@@ -31,8 +33,15 @@ clips = {f"son-{s['id']}": (f"[[{SOUNDS[s['id']]}]].", 1.8) for u in content("so
 clips |= {w["id"]: (f"{spoken(w)}.", 1.2) for w in content("words")}
 clips |= {f"theme-{t['id']}": (f"{t['fr']}.", 1.1) for t in content("themes")}
 clips |= {p["id"]: (p["fr"], 1.1) for p in content("phrases")}
+for lesson in content("lessons"):
+    clips |= {x["id"]: (x["fr"], 1.15) for x in lesson["sentences"] + lesson["dialogue"]["lines"] + lesson["actions"]}
 clips |= {cid: (f"[[{ipa}]].", clips[cid][1]) for cid, ipa in FIXES.items()}
-assert len(clips) == len(content("words")) + len(content("themes")) + len(content("phrases")) + len(SOUNDS), "clip ids collide"
+out = root / "src/audio"
+if "--english" in sys.argv:  # Load an English voice for this: it says each translation.
+    out = out / "en"
+    items = content("words") + [x for l in content("lessons") for x in l["sentences"] + l["dialogue"]["lines"] + l["actions"]]
+    clips = {x["id"]: (x["en"] if x["en"][-1] in ".!?" else x["en"].split(" (")[0] + ".", 1.1) for x in items}
+out.mkdir(exist_ok=True)
 
 if "--ipa" in sys.argv:  # Print how each clip will be said, without making audio.
     for cid, (text, _) in clips.items():
@@ -40,7 +49,7 @@ if "--ipa" in sys.argv:  # Print how each clip will be said, without making audi
     sys.exit()
 
 for cid, (text, scale) in clips.items():
-    if cid not in only if only else (root / f"src/audio/{cid}.mp3").exists():
+    if cid not in only if only else (out / f"{cid}.mp3").exists():
         continue
     cfg = SynthesisConfig(length_scale=scale, noise_scale=0.3, noise_w_scale=0.3)
     x = np.concatenate([c.audio_float_array for c in voice.synthesize(text, syn_config=cfg)])
@@ -58,5 +67,5 @@ for cid, (text, scale) in clips.items():
     with tempfile.TemporaryDirectory() as d:
         sf.write(f"{d}/a.wav", x, rate)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{d}/a.wav", "-ac", "1",
-                        "-b:a", "48k", str(root / f"src/audio/{cid}.mp3")], check=True)
+                        "-b:a", "32k" if out.name == "en" else "48k", str(out / f"{cid}.mp3")], check=True)
     print(f"{cid:15s} {len(x)/rate:.2f}s  {text}")

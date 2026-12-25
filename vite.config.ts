@@ -7,7 +7,8 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 /** Provides every voice clip by id: as files normally, as base64 inside the single-file build. */
 function clips(single: boolean): Plugin {
   const dir = 'src/audio';
-  const ids = readdirSync(dir).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4));
+  const list = (sub: string) => readdirSync(dir + sub).filter((f) => f.endsWith('.mp3')).map((f) => (sub + f).slice(1, -4));
+  const ids = [...list('/'), ...list('/en/')];
   return {
     name: 'clips',
     resolveId: (id) => (id === 'virtual:clips' ? '\0clips' : undefined),

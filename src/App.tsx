@@ -1,106 +1,66 @@
-import { useEffect, useRef, useState } from 'react';
-import { getWord, type SoundUnit, type Theme, type Word } from './lib/content';
-import { preload, say } from './lib/audio';
-import { db, safe, type CardRow } from './lib/db';
-import { pickSounds, pickVocab, type SoundTurn, type VocabTurn } from './lib/scheduler';
-import { Choose } from './components/Choose';
-import { Game } from './components/Game';
-import { Vocab } from './components/Vocab';
-import { Speak } from './components/Speak';
+import { useEffect, useState } from 'react';
+import { themes } from './lib/content';
+import { preload, stop } from './lib/audio';
+import { missionDone, useProgress } from './lib/progress';
+import { change, useSettings } from './lib/settings';
+import { Games } from './components/Games';
+import { HoldButton } from './components/HoldButton';
+import { Lesson, tabs, type TabId } from './components/Lesson';
+import { Mission } from './components/Mission';
 import { Parent } from './components/Parent';
-import { Icon, Jersey } from './components/parts';
-
-type Screen = 'home' | 'choose' | 'play' | 'speak' | 'done' | 'parent';
-type Session =
-  | { kind: 'sounds'; unit: SoundUnit; turns: SoundTurn[] }
-  | { kind: 'words'; fresh: string[]; turns: VocabTurn[] };
-
-/** Opens the parent screen after a 1.5 s hold, so a stray tap does nothing. */
-function HoldButton({ onHeld }: { onHeld: () => void }) {
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const [held, setHeld] = useState(false);
-  const down = () => { if (held) return; setHeld(true); timer.current = setTimeout(onHeld, 1500); };
-  const up = () => { setHeld(false); clearTimeout(timer.current); };
-  useEffect(() => () => clearTimeout(timer.current), []);
-  return (
-    <button className={`hold ${held ? 'held' : ''}`} lang="en" onPointerDown={down} onPointerUp={up} onPointerLeave={up}
-      onPointerCancel={up} onContextMenu={(e) => e.preventDefault()} onBlur={up}
-      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && down()} onKeyUp={up}>Parents: hold</button>
-  );
-}
+import { Recorder, type Saying } from './components/Recorder';
+import { Team } from './components/Team';
+import { T } from './components/parts';
 
 export function App() {
-  const [screen, setScreen] = useState<Screen>('home');
-  const [session, setSession] = useState<Session>();
-  const [toSay, setToSay] = useState<Word[]>([]);
-  const [starting, setStarting] = useState(false);
-  const [team, setTeam] = useState(0);
+  const { slow, english, lesson } = useSettings();
+  const [view, setView] = useState<'games' | 'team' | 'mission' | 'parent'>();
+  const [tab, setTab] = useState<TabId>('mots');
+  const [saying, setSaying] = useState<Saying>();
   const [silent, setSilent] = useState(false);
+  const progress = useProgress();
+  const theme = themes.find((t) => t.id === lesson) ?? themes[0];
+  const done = missionDone(progress.sessions);
 
-  const countTeam = () => safe(() => db.sessions.count(), team).then(setTeam);
   useEffect(() => {
     void preload();
-    void countTeam();
     const failed = () => setSilent(true);
     addEventListener('sound-failed', failed);
     return () => removeEventListener('sound-failed', failed);
   }, []);
-
-  function open() {
+  const open = (v: typeof view) => {
+    stop();
     setSilent(false);
-    void say('allons-y', 'choisis'); // Runs inside the tap, which is what unlocks sound.
     void navigator.storage?.persist?.().catch(() => false);
-    setScreen('choose');
-  }
-  async function start(plan: (rows: CardRow[]) => { session: Session; toSay: string[] }, ...hello: string[]) {
-    if (starting) return;
-    setStarting(true);
-    const said = say(...hello);
-    const next = plan(await safe(() => db.cards.toArray(), []));
-    await said;
-    setStarting(false);
-    setSession(next.session);
-    setToSay(next.toSay.map(getWord));
-    setScreen('play');
-  }
-  const startSounds = (unit: SoundUnit) => start((rows) => {
-    const turns = pickSounds(unit, rows);
-    return { session: { kind: 'sounds', unit, turns }, toSay: unit.sounds.map((s) => turns.find((t) => t.sound === s.id)!.word) };
-  }, ...unit.sounds.map((s) => `son-${s.id}`));
-  const startTheme = (theme: Theme) => start((rows) => {
-    const { fresh, turns } = pickVocab(theme, rows);
-    return { session: { kind: 'words', fresh, turns }, toSay: [...new Set([...fresh, ...turns.map((t) => t.word)])].slice(0, 2) };
-  }, `theme-${theme.id}`);
-  async function finishGame(firstTry: number) {
-    setTeam((n) => n + 1);
-    setScreen('speak');
-    await safe(() => db.sessions.add({ at: Date.now(), firstTry, total: session?.turns.length ?? 0 }), 0);
-  }
+    setView(v);
+  };
+  const close = () => { stop(); setView(undefined); };
 
-  const alert = silent && <p className="silent" role="alert" lang="en">No sound came out. Check the volume, or open this page in Chrome or Safari.</p>;
-  if (screen === 'parent') return <Parent onClose={() => setScreen('home')} onChange={countTeam} />;
-  if (screen === 'choose') return <>{alert}<Choose onSounds={startSounds} onTheme={startTheme} onQuit={() => setScreen('home')} /></>;
-  if (screen === 'play' && session) return <>{alert}{session.kind === 'sounds'
-    ? <Game unit={session.unit} turns={session.turns} onDone={finishGame} onQuit={() => setScreen('choose')} />
-    : <Vocab fresh={session.fresh} turns={session.turns} onDone={finishGame} onQuit={() => setScreen('choose')} />}</>;
-  if (screen === 'speak') return <>{alert}<Speak
-    words={toSay}
-    onDone={() => { setScreen('done'); void say('bravo'); }} /></>;
-
-  const done = screen === 'done';
-  const shown = Array.from({ length: Math.min(team, 12) }, (_, i) => team - Math.min(team, 12) + i + 1);
+  if (view === 'parent') return <Parent onClose={close} />;
   return (
-    <main className={`rink home ${done ? 'finished' : ''}`}>
-      {alert}
-      <h1>{done ? 'Bravo !' : 'Son et but !'}</h1>
-      {done ? <p className="sub">Un nouveau joueur dans ton équipe</p> : null}
-      <div className="bench" aria-label={`Ton équipe : ${team}`}>
-        {shown.length ? shown.map((n) => <Jersey key={n} n={n} />) : <p>Marque des buts pour bâtir ton équipe.</p>}
-      </div>
-      {done
-        ? <button className="start plain" onClick={() => setScreen('home')}>C’est fini pour aujourd’hui</button>
-        : <button className="start" onClick={open}><Icon name="play" />Allons-y !</button>}
-      {!done && <HoldButton onHeld={() => setScreen('parent')} />}
-    </main>
+    <>
+      {silent && <p className="silent" role="alert" lang="en">No sound came out. Check the volume, or open this page in Chrome or Safari. <button onClick={() => setSilent(false)}>OK</button></p>}
+      <header className="appbar"><div>
+        <h1><span aria-hidden="true">🐧</span> Son et but !</h1>
+        <button className="pill purple" onClick={() => open('games')}><T fr="🎮 Les jeux" en="Games" /></button>
+        <button className="pill red" onClick={() => open('team')}><T fr="🏅 Mon équipe" en="My team" /></button>
+        <button className={`pill ${slow ? 'on' : ''}`} aria-pressed={slow} onClick={() => change({ slow: !slow })}><T fr={`🐢 Lent : ${slow ? 'oui' : 'non'}`} en={`Slow: ${slow ? 'on' : 'off'}`} /></button>
+        <button className={`pill ${english ? 'on' : ''}`} aria-pressed={english} lang="en" onClick={() => change({ english: !english })}>🇬🇧 English: {english ? 'on' : 'off'}</button>
+        <label><T fr="Leçon" en="Lesson" /><select value={theme.id} onChange={(e) => { stop(); change({ lesson: e.target.value }); }}>
+          {themes.map((t, i) => <option key={t.id} value={t.id}>{i + 1}. {/^\d+$/.test(t.picture) ? '🔢' : t.picture} {t.fr}{english ? ` (${t.en})` : ''}</option>)}</select></label>
+      </div></header>
+      <main className="lesson">
+        <button className={`mission ${done ? 'done' : ''}`} onClick={() => open('mission')}>
+          {done ? <T fr="✅ Mission accomplie ! Encore ?" en="Today’s mission is done. Play again?" /> : <T fr="🚀 La mission du jour : 5 minutes !" en="Today’s mission: 5 minutes of fun!" />}</button>
+        <nav className="tabs">{tabs.map((t) => (
+          <button key={t.id} className={t.id === tab ? 'on' : ''} aria-current={t.id === tab ? 'page' : undefined} onClick={() => { stop(); setTab(t.id); }}><span aria-hidden="true">{t.emoji}</span><T fr={t.fr} en={t.en} /></button>))}</nav>
+        <Lesson theme={theme} tab={tab} onRecord={setSaying} />
+        <HoldButton onHeld={() => open('parent')} />
+      </main>
+      {view === 'games' && <Games onClose={close} />}
+      {view === 'team' && <Team onClose={close} onMission={() => open('mission')} onParents={() => open('parent')} />}
+      {view === 'mission' && <Mission onClose={close} onTeam={() => open('team')} />}
+      {saying && <Recorder item={saying} onClose={() => setSaying(undefined)} />}
+    </>
   );
 }

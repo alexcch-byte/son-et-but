@@ -1,6 +1,7 @@
 import rawWords from '../content/words.json';
 import rawSounds from '../content/sounds.json';
 import rawThemes from '../content/themes.json';
+import rawLessons from '../content/lessons.json';
 import rawPhrases from '../content/phrases.json';
 
 export interface Word {
@@ -16,11 +17,17 @@ export interface Word {
 export interface Sound { id: string; graphemes: string[]; anchor: string; words: string[] }
 export interface SoundUnit { id: string; sounds: Sound[] }
 export interface Theme { id: string; fr: string; en: string; picture: string; words: string[]; confusable: string[][] }
+/** A sentence, action or line of dialogue. */
+export interface Line { id: string; fr: string; en: string; picture?: string; who?: string }
+export interface Lesson { theme: string; sentences: Line[]; dialogue: { fr: string; en: string; lines: Line[] }; actions: Line[] }
 export interface Content { words: Word[]; units: SoundUnit[]; themes: Theme[] }
 
 export const words = rawWords as Word[];
 export const units = rawSounds as SoundUnit[];
 export const themes = rawThemes as Theme[];
+export const lessons = rawLessons as Lesson[];
+export const lessonFor = (theme: string) => lessons.find((l) => l.theme === theme)!;
+export const linesOf = (l: Lesson) => [...l.sentences, ...l.dialogue.lines, ...l.actions];
 export const phrases = rawPhrases as { id: string; fr: string; en: string }[];
 
 export const wordById = new Map(words.map((w) => [w.id, w]));
@@ -30,12 +37,22 @@ export const withArticle = (w: Word) =>
   !w.article ? spelling(w) : w.article.endsWith("'") ? w.article + spelling(w) : `${w.article} ${spelling(w)}`;
 export const phrase = (id: string) => phrases.find((p) => p.id === id)!;
 
+/** What a sentence is built from: words split at spaces, with loose punctuation joined on. */
+export const tiles = (fr: string) => fr.replace(/\s+([!?:;])/g, '\u00a0$1').split(' ');
+export const buildable = (l: Lesson) =>
+  linesOf(l).filter((x) => { const n = tiles(x.fr).length; return n >= 3 && n <= 6 && !/[.!?]\s+\S/.test(x.fr); });
+/** Words to build from their graphemes: not too short, not too long, no hyphens. */
+export const spellable = (t: Theme) =>
+  t.words.map(getWord).filter((w) => w.graphemes.length >= 3 && w.graphemes.length <= 6 && !w.graphemes.includes('-'));
+
 /**
  * The same word is tracked separately for its sound in each unit and for its meaning.
  * The first unit keeps bare word ids, so progress saved by version 0.1 still counts.
  */
 export const soundKey = (unit: string, word: string) => (unit === 'ou-u' ? word : `${unit}:${word}`);
 export const vocabKey = (word: string) => `v:${word}`;
+export const spellKey = (word: string) => `w:${word}`;
+export const lineKey = (line: string) => `s:${line}`;
 
 /** Content rules. Run by the tests, so a broken word list fails the build. */
 export function contentErrors({ words, units, themes }: Content): string[] {
@@ -92,5 +109,6 @@ export const clipGroups = (() => {
       ...phrases.map((p) => ({ id: p.id, says: p.fr })), ...themes.map((t) => ({ id: `theme-${t.id}`, says: t.fr }))] },
     ...themes.map((t) => ({ title: t.fr, clips: t.words.filter((w) => !seen.has(w) && seen.add(w))
       .map((w) => ({ id: w, says: withArticle(getWord(w)) })) })),
+    { title: 'Sentences, dialogues and actions', clips: lessons.flatMap(linesOf).map((l) => ({ id: l.id, says: l.fr })) },
   ];
 })();

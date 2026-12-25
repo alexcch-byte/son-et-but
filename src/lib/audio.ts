@@ -1,4 +1,5 @@
-import { wordById } from './content';
+import { phrases } from './content';
+import { settings } from './settings';
 import { db, safe } from './db';
 
 import { clips } from 'virtual:clips';
@@ -42,7 +43,7 @@ async function source(id: string): Promise<string | undefined> {
 export async function preload() {
   for (const c of await safe(() => db.clips.toArray(), [])) useOwn(c.id, new Blob([c.data], { type: c.type }));
   // The service worker already keeps every clip for offline use; this only warms the common ones.
-  await Promise.all(builtInClips.filter((id) => id.startsWith('son-') || !wordById.has(id)).map(source));
+  await Promise.all(builtInClips.filter((id) => id.startsWith('son-') || phrases.some((p) => p.id === id)).map(source));
 }
 
 function useOwn(id: string, blob: Blob) {
@@ -64,6 +65,11 @@ export async function removeOwn(id: string) {
 
 // One element for everything: iOS lets it play later once a tap has started it.
 const player = new Audio();
+const silence = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAAAA';
+addEventListener('pointerup', () => {
+  player.src = silence;
+  player.play().catch(() => {});
+}, { once: true, capture: true });
 let finish: (() => void) | undefined;
 let turn = 0;
 
@@ -73,7 +79,7 @@ export function stop() {
   finish?.();
 }
 
-function playUrl(url: string): Promise<boolean> {
+function playUrl(url: string, rate = 1): Promise<boolean> {
   return new Promise((resolve) => {
     const done = (ok: boolean) => {
       clearTimeout(limit);
@@ -86,6 +92,7 @@ function playUrl(url: string): Promise<boolean> {
     player.onended = () => done(true);
     player.onerror = () => done(false);
     player.src = url;
+    player.playbackRate = rate;
     player.play().catch((e) => { if (e?.name !== 'AbortError') done(false); });
   });
 }
@@ -98,7 +105,7 @@ export async function say(...ids: string[]): Promise<boolean> {
   for (const id of ids) {
     const url = await source(id);
     if (mine !== turn) return true;
-    if (!url || !(await playUrl(url))) {
+    if (!url || !(await playUrl(url, settings().slow && !id.startsWith('en/') ? 0.7 : 1))) {
       if (mine !== turn) return true;
       window.dispatchEvent(new Event('sound-failed'));
       return false;
@@ -107,6 +114,9 @@ export async function say(...ids: string[]): Promise<boolean> {
   }
   return true;
 }
+
+/** For the lessons: the French, then its English when that is switched on. */
+export const hear = (id: string) => say(id, ...(settings().english ? [`en/${id}`] : []));
 
 export async function playBlob(blob: Blob) {
   stop();

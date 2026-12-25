@@ -1,0 +1,1114 @@
+[
+ {
+  "theme": "ferme",
+  "sentences": [
+   {
+    "id": "p-ferme-1",
+    "fr": "J'ai un chat.",
+    "en": "I have a cat.",
+    "picture": "🐱"
+   },
+   {
+    "id": "p-ferme-2",
+    "fr": "Le chien court.",
+    "en": "The dog is running.",
+    "picture": "🐶"
+   },
+   {
+    "id": "p-ferme-3",
+    "fr": "La vache mange de l'herbe.",
+    "en": "The cow is eating grass.",
+    "picture": "🐮"
+   },
+   {
+    "id": "p-ferme-4",
+    "fr": "Le canard est dans l'eau.",
+    "en": "The duck is in the water.",
+    "picture": "🦆"
+   }
+  ],
+  "dialogue": {
+   "fr": "À la ferme",
+   "en": "At the farm",
+   "lines": [
+    {
+     "id": "d-ferme-1",
+     "who": "Léa",
+     "fr": "Bonjour ! Où est le cheval ?",
+     "en": "Hello! Where is the horse?"
+    },
+    {
+     "id": "d-ferme-2",
+     "who": "Félix",
+     "fr": "Il est dans le champ.",
+     "en": "It is in the field."
+    },
+    {
+     "id": "d-ferme-3",
+     "who": "Léa",
+     "fr": "Et les poules ?",
+     "en": "And the hens?"
+    },
+    {
+     "id": "d-ferme-4",
+     "who": "Félix",
+     "fr": "Regarde, elles sont ici !",
+     "en": "Look, they are here!"
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-ferme-1",
+    "fr": "Fais le cochon !",
+    "en": "Act like a pig!",
+    "picture": "🐷"
+   },
+   {
+    "id": "a-ferme-2",
+    "fr": "Saute comme un lapin !",
+    "en": "Hop like a rabbit!",
+    "picture": "🐰"
+   },
+   {
+    "id": "a-ferme-3",
+    "fr": "Marche comme un canard !",
+    "en": "Walk like a duck!",
+    "picture": "🦆"
+   }
+  ]
+ },
+ {
+  "theme": "sauvages",
+  "sentences": [
+   {
+    "id": "p-sauvages-1",
+    "fr": "Le lion est très fort.",
+    "en": "The lion is very strong.",
+    "picture": "🦁"
+   },
+   {
+    "id": "p-sauvages-2",
+    "fr": "La girafe est grande.",
+    "en": "The giraffe is tall.",
+    "picture": "🦒"
+   },
+   {
+    "id": "p-sauvages-3",
+    "fr": "J'aime les papillons.",
+    "en": "I like butterflies.",
+    "picture": "🦋"
+   },
+   {
+    "id": "p-sauvages-4",
+    "fr": "Le serpent n'a pas de pattes.",
+    "en": "The snake has no legs.",
+    "picture": "🐍"
+   }
+  ],
+  "dialogue": {
+   "fr": "Au zoo",
+   "en": "At the zoo",
+   "lines": [
+    {
+     "id": "d-sauvages-1",
+     "who": "Félix",
+     "fr": "Regarde, un éléphant !",
+     "en": "Look, an elephant!"
+    },
+    {
+     "id": "d-sauvages-2",
+     "who": "Léa",
+     "fr": "Il est énorme !",
+     "en": "It's huge!"
+    },
+    {
+     "id": "d-sauvages-3",
+     "who": "Félix",
+     "fr": "Quel est ton animal préféré ?",
+     "en": "What is your favourite animal?"
+    },
+    {
+     "id": "d-sauvages-4",
+     "who": "Léa",
+     "fr": "C'est le singe.",
+     "en": "It's the monkey."
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-sauvages-1",
+    "fr": "Vole comme un oiseau !",
+    "en": "Fly like a bird!",
+    "picture": "🐦"
+   },
+   {
+    "id": "a-sauvages-2",
+    "fr": "Rugis comme un lion !",
+    "en": "Roar like a lion!",
+    "picture": "🦁"
+   },
+   {
+    "id": "a-sauvages-3",
+    "fr": "Nage comme un poisson !",
+    "en": "Swim like a fish!",
+    "picture": "🐟"
+   }
+  ]
+ },
+ {
+  "theme": "manger",
+  "sentences": [
+   {
+    "id": "p-manger-1",
+    "fr": "J'ai faim.",
+    "en": "I'm hungry.",
+    "picture": "🍽️"
+   },
+   {
+    "id": "p-manger-2",
+    "fr": "J'aime les pommes.",
+    "en": "I like apples.",
+    "picture": "🍎"
+   },
+   {
+    "id": "p-manger-3",
+    "fr": "Je n'aime pas les brocolis.",
+    "en": "I don't like broccoli.",
+    "picture": "🥦"
+   },
+   {
+    "id": "p-manger-4",
+    "fr": "Je voudrais du lait, s'il te plaît.",
+    "en": "I would like some milk, please.",
+    "picture": "🥛"
+   }
+  ],
+  "dialogue": {
+   "fr": "La collation",
+   "en": "Snack time",
+   "lines": [
+    {
+     "id": "d-manger-1",
+     "who": "Léa",
+     "fr": "As-tu faim ?",
+     "en": "Are you hungry?"
+    },
+    {
+     "id": "d-manger-2",
+     "who": "Félix",
+     "fr": "Oui, j'ai très faim !",
+     "en": "Yes, I'm very hungry!"
+    },
+    {
+     "id": "d-manger-3",
+     "who": "Léa",
+     "fr": "Veux-tu une banane ?",
+     "en": "Do you want a banana?"
+    },
+    {
+     "id": "d-manger-4",
+     "who": "Félix",
+     "fr": "Oui, merci !",
+     "en": "Yes, thank you!"
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-manger-1",
+    "fr": "Lave tes mains.",
+    "en": "Wash your hands.",
+    "picture": "🧼"
+   },
+   {
+    "id": "a-manger-2",
+    "fr": "Bois ton lait.",
+    "en": "Drink your milk.",
+    "picture": "🥛"
+   },
+   {
+    "id": "a-manger-3",
+    "fr": "Mange ta pomme.",
+    "en": "Eat your apple.",
+    "picture": "🍎"
+   }
+  ]
+ },
+ {
+  "theme": "ecole",
+  "sentences": [
+   {
+    "id": "p-ecole-1",
+    "fr": "Je vais à l'école.",
+    "en": "I go to school.",
+    "picture": "🏫"
+   },
+   {
+    "id": "p-ecole-2",
+    "fr": "J'ai un crayon.",
+    "en": "I have a pencil.",
+    "picture": "✏️"
+   },
+   {
+    "id": "p-ecole-3",
+    "fr": "Où est mon sac ?",
+    "en": "Where is my backpack?",
+    "picture": "🎒"
+   },
+   {
+    "id": "p-ecole-4",
+    "fr": "Est-ce que je peux aller aux toilettes ?",
+    "en": "May I go to the washroom?",
+    "picture": "🚽"
+   }
+  ],
+  "dialogue": {
+   "fr": "Dans la classe",
+   "en": "In the classroom",
+   "lines": [
+    {
+     "id": "d-ecole-1",
+     "who": "Enseignante",
+     "fr": "Bonjour, les amis !",
+     "en": "Hello, friends!"
+    },
+    {
+     "id": "d-ecole-2",
+     "who": "Félix",
+     "fr": "Bonjour, madame !",
+     "en": "Hello, Miss!"
+    },
+    {
+     "id": "d-ecole-3",
+     "who": "Enseignante",
+     "fr": "Ouvrez vos livres, s'il vous plaît.",
+     "en": "Open your books, please."
+    },
+    {
+     "id": "d-ecole-4",
+     "who": "Félix",
+     "fr": "Je ne trouve pas mon livre.",
+     "en": "I can't find my book."
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-ecole-1",
+    "fr": "Lève la main.",
+    "en": "Raise your hand.",
+    "picture": "✋"
+   },
+   {
+    "id": "a-ecole-2",
+    "fr": "Assieds-toi.",
+    "en": "Sit down.",
+    "picture": "🪑"
+   },
+   {
+    "id": "a-ecole-3",
+    "fr": "Ouvre ton livre.",
+    "en": "Open your book.",
+    "picture": "📖"
+   },
+   {
+    "id": "a-ecole-4",
+    "fr": "Écoute bien.",
+    "en": "Listen carefully.",
+    "picture": "👂"
+   }
+  ]
+ },
+ {
+  "theme": "corps",
+  "sentences": [
+   {
+    "id": "p-corps-1",
+    "fr": "J'ai deux mains.",
+    "en": "I have two hands.",
+    "picture": "🙌"
+   },
+   {
+    "id": "p-corps-2",
+    "fr": "J'ai mal aux dents.",
+    "en": "My teeth hurt.",
+    "picture": "🦷"
+   },
+   {
+    "id": "p-corps-3",
+    "fr": "Mes yeux sont bruns.",
+    "en": "My eyes are brown.",
+    "picture": "👀"
+   },
+   {
+    "id": "p-corps-4",
+    "fr": "Mon cœur bat vite.",
+    "en": "My heart is beating fast.",
+    "picture": "❤️"
+   }
+  ],
+  "dialogue": {
+   "fr": "Où as-tu mal ?",
+   "en": "Where does it hurt?",
+   "lines": [
+    {
+     "id": "d-corps-1",
+     "who": "Enseignante",
+     "fr": "Qu'est-ce qu'il y a ?",
+     "en": "What's the matter?"
+    },
+    {
+     "id": "d-corps-2",
+     "who": "Léa",
+     "fr": "J'ai mal au pied.",
+     "en": "My foot hurts."
+    },
+    {
+     "id": "d-corps-3",
+     "who": "Enseignante",
+     "fr": "Veux-tu t'asseoir ?",
+     "en": "Do you want to sit down?"
+    },
+    {
+     "id": "d-corps-4",
+     "who": "Léa",
+     "fr": "Oui, s'il vous plaît.",
+     "en": "Yes, please."
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-corps-1",
+    "fr": "Touche ton nez.",
+    "en": "Touch your nose.",
+    "picture": "👃"
+   },
+   {
+    "id": "a-corps-2",
+    "fr": "Ferme les yeux.",
+    "en": "Close your eyes.",
+    "picture": "😌"
+   },
+   {
+    "id": "a-corps-3",
+    "fr": "Tape des mains.",
+    "en": "Clap your hands.",
+    "picture": "👏"
+   }
+  ]
+ },
+ {
+  "theme": "vetements",
+  "sentences": [
+   {
+    "id": "p-vetements-1",
+    "fr": "Je mets mon manteau.",
+    "en": "I put on my coat.",
+    "picture": "🧥"
+   },
+   {
+    "id": "p-vetements-2",
+    "fr": "Il fait froid.",
+    "en": "It's cold.",
+    "picture": "🥶"
+   },
+   {
+    "id": "p-vetements-3",
+    "fr": "Mes bottes sont rouges.",
+    "en": "My boots are red.",
+    "picture": "👢"
+   },
+   {
+    "id": "p-vetements-4",
+    "fr": "Où est mon chapeau ?",
+    "en": "Where is my hat?",
+    "picture": "🎩"
+   }
+  ],
+  "dialogue": {
+   "fr": "On s'habille",
+   "en": "Getting dressed",
+   "lines": [
+    {
+     "id": "d-vetements-1",
+     "who": "Félix",
+     "fr": "Il neige ! On va dehors ?",
+     "en": "It's snowing! Shall we go outside?"
+    },
+    {
+     "id": "d-vetements-2",
+     "who": "Léa",
+     "fr": "Oui ! Mets ton manteau.",
+     "en": "Yes! Put on your coat."
+    },
+    {
+     "id": "d-vetements-3",
+     "who": "Félix",
+     "fr": "Où sont mes gants ?",
+     "en": "Where are my gloves?"
+    },
+    {
+     "id": "d-vetements-4",
+     "who": "Léa",
+     "fr": "Ils sont dans ton sac.",
+     "en": "They are in your backpack."
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-vetements-1",
+    "fr": "Mets tes bottes.",
+    "en": "Put on your boots.",
+    "picture": "👢"
+   },
+   {
+    "id": "a-vetements-2",
+    "fr": "Enlève ton foulard.",
+    "en": "Take off your scarf.",
+    "picture": "🧣"
+   },
+   {
+    "id": "a-vetements-3",
+    "fr": "Attache tes souliers.",
+    "en": "Tie your shoes.",
+    "picture": "👟"
+   }
+  ]
+ },
+ {
+  "theme": "maison",
+  "sentences": [
+   {
+    "id": "p-maison-1",
+    "fr": "Je suis à la maison.",
+    "en": "I am at home.",
+    "picture": "🏠"
+   },
+   {
+    "id": "p-maison-2",
+    "fr": "Je prends un bain.",
+    "en": "I take a bath.",
+    "picture": "🛁"
+   },
+   {
+    "id": "p-maison-3",
+    "fr": "Je me brosse les dents.",
+    "en": "I brush my teeth.",
+    "picture": "🦷"
+   },
+   {
+    "id": "p-maison-4",
+    "fr": "La clé est sur la table.",
+    "en": "The key is on the table.",
+    "picture": "🔑"
+   }
+  ],
+  "dialogue": {
+   "fr": "Toc, toc !",
+   "en": "Knock, knock!",
+   "lines": [
+    {
+     "id": "d-maison-1",
+     "who": "Léa",
+     "fr": "Toc, toc !",
+     "en": "Knock, knock!"
+    },
+    {
+     "id": "d-maison-2",
+     "who": "Félix",
+     "fr": "Qui est là ?",
+     "en": "Who is there?"
+    },
+    {
+     "id": "d-maison-3",
+     "who": "Léa",
+     "fr": "C'est moi, Léa !",
+     "en": "It's me, Léa!"
+    },
+    {
+     "id": "d-maison-4",
+     "who": "Félix",
+     "fr": "Entre !",
+     "en": "Come in!"
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-maison-1",
+    "fr": "Ferme la porte.",
+    "en": "Close the door.",
+    "picture": "🚪"
+   },
+   {
+    "id": "a-maison-2",
+    "fr": "Range tes jouets.",
+    "en": "Put away your toys.",
+    "picture": "🧸"
+   },
+   {
+    "id": "a-maison-3",
+    "fr": "Va au lit.",
+    "en": "Go to bed.",
+    "picture": "🛏️"
+   }
+  ]
+ },
+ {
+  "theme": "transports",
+  "sentences": [
+   {
+    "id": "p-transports-1",
+    "fr": "Je prends l'autobus.",
+    "en": "I take the bus.",
+    "picture": "🚌"
+   },
+   {
+    "id": "p-transports-2",
+    "fr": "L'avion vole dans le ciel.",
+    "en": "The airplane flies in the sky.",
+    "picture": "✈️"
+   },
+   {
+    "id": "p-transports-3",
+    "fr": "La fusée va vers la lune.",
+    "en": "The rocket goes to the moon.",
+    "picture": "🚀"
+   },
+   {
+    "id": "p-transports-4",
+    "fr": "J'ai un vélo bleu.",
+    "en": "I have a blue bicycle.",
+    "picture": "🚲"
+   }
+  ],
+  "dialogue": {
+   "fr": "On y va !",
+   "en": "Let's go!",
+   "lines": [
+    {
+     "id": "d-transports-1",
+     "who": "Félix",
+     "fr": "Comment vas-tu à l'école ?",
+     "en": "How do you get to school?"
+    },
+    {
+     "id": "d-transports-2",
+     "who": "Léa",
+     "fr": "Je prends l'autobus. Et toi ?",
+     "en": "I take the bus. And you?"
+    },
+    {
+     "id": "d-transports-3",
+     "who": "Félix",
+     "fr": "Moi, je marche.",
+     "en": "I walk."
+    },
+    {
+     "id": "d-transports-4",
+     "who": "Léa",
+     "fr": "À demain !",
+     "en": "See you tomorrow!"
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-transports-1",
+    "fr": "Arrête !",
+    "en": "Stop!",
+    "picture": "🛑"
+   },
+   {
+    "id": "a-transports-2",
+    "fr": "Avance !",
+    "en": "Go forward!",
+    "picture": "🚶"
+   },
+   {
+    "id": "a-transports-3",
+    "fr": "Tourne à gauche.",
+    "en": "Turn left.",
+    "picture": "⬅️"
+   }
+  ]
+ },
+ {
+  "theme": "nature",
+  "sentences": [
+   {
+    "id": "p-nature-1",
+    "fr": "Il fait soleil.",
+    "en": "It's sunny.",
+    "picture": "☀️"
+   },
+   {
+    "id": "p-nature-2",
+    "fr": "Il pleut.",
+    "en": "It's raining.",
+    "picture": "🌧️"
+   },
+   {
+    "id": "p-nature-3",
+    "fr": "Il neige beaucoup.",
+    "en": "It's snowing a lot.",
+    "picture": "❄️"
+   },
+   {
+    "id": "p-nature-4",
+    "fr": "Regarde l'arc-en-ciel !",
+    "en": "Look at the rainbow!",
+    "picture": "🌈"
+   }
+  ],
+  "dialogue": {
+   "fr": "Quel temps fait-il ?",
+   "en": "What's the weather like?",
+   "lines": [
+    {
+     "id": "d-nature-1",
+     "who": "Enseignante",
+     "fr": "Quel temps fait-il ?",
+     "en": "What's the weather like?"
+    },
+    {
+     "id": "d-nature-2",
+     "who": "Félix",
+     "fr": "Il fait froid et il neige.",
+     "en": "It's cold and it's snowing."
+    },
+    {
+     "id": "d-nature-3",
+     "who": "Enseignante",
+     "fr": "Qu'est-ce qu'on met ?",
+     "en": "What do we put on?"
+    },
+    {
+     "id": "d-nature-4",
+     "who": "Félix",
+     "fr": "On met nos bottes !",
+     "en": "We put on our boots!"
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-nature-1",
+    "fr": "Regarde le ciel.",
+    "en": "Look at the sky.",
+    "picture": "☁️"
+   },
+   {
+    "id": "a-nature-2",
+    "fr": "Sens la fleur.",
+    "en": "Smell the flower.",
+    "picture": "🌸"
+   },
+   {
+    "id": "a-nature-3",
+    "fr": "Souffle comme le vent.",
+    "en": "Blow like the wind.",
+    "picture": "🌬️"
+   }
+  ]
+ },
+ {
+  "theme": "sports",
+  "sentences": [
+   {
+    "id": "p-sports-1",
+    "fr": "Je joue au hockey.",
+    "en": "I play hockey.",
+    "picture": "🏒"
+   },
+   {
+    "id": "p-sports-2",
+    "fr": "Je sais patiner.",
+    "en": "I can skate.",
+    "picture": "⛸️"
+   },
+   {
+    "id": "p-sports-3",
+    "fr": "Passe-moi le ballon !",
+    "en": "Pass me the ball!",
+    "picture": "⚽"
+   },
+   {
+    "id": "p-sports-4",
+    "fr": "On a gagné !",
+    "en": "We won!",
+    "picture": "🏆"
+   }
+  ],
+  "dialogue": {
+   "fr": "À la patinoire",
+   "en": "At the rink",
+   "lines": [
+    {
+     "id": "d-sports-1",
+     "who": "Léa",
+     "fr": "Veux-tu jouer avec moi ?",
+     "en": "Do you want to play with me?"
+    },
+    {
+     "id": "d-sports-2",
+     "who": "Félix",
+     "fr": "Oui ! À quoi ?",
+     "en": "Yes! What shall we play?"
+    },
+    {
+     "id": "d-sports-3",
+     "who": "Léa",
+     "fr": "Au hockey !",
+     "en": "Hockey!"
+    },
+    {
+     "id": "d-sports-4",
+     "who": "Félix",
+     "fr": "Super ! Je mets mes patins.",
+     "en": "Great! I'm putting on my skates."
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-sports-1",
+    "fr": "Cours !",
+    "en": "Run!",
+    "picture": "🏃"
+   },
+   {
+    "id": "a-sports-2",
+    "fr": "Lance le ballon.",
+    "en": "Throw the ball.",
+    "picture": "🏀"
+   },
+   {
+    "id": "a-sports-3",
+    "fr": "Lève les bras.",
+    "en": "Raise your arms.",
+    "picture": "🙌"
+   }
+  ]
+ },
+ {
+  "theme": "jouer",
+  "sentences": [
+   {
+    "id": "p-jouer-1",
+    "fr": "On joue ensemble ?",
+    "en": "Shall we play together?",
+    "picture": "🤝"
+   },
+   {
+    "id": "p-jouer-2",
+    "fr": "C'est mon tour.",
+    "en": "It's my turn.",
+    "picture": "🎲"
+   },
+   {
+    "id": "p-jouer-3",
+    "fr": "Je joue du piano.",
+    "en": "I play the piano.",
+    "picture": "🎹"
+   },
+   {
+    "id": "p-jouer-4",
+    "fr": "J'adore les casse-têtes.",
+    "en": "I love puzzles.",
+    "picture": "🧩"
+   }
+  ],
+  "dialogue": {
+   "fr": "C'est à qui ?",
+   "en": "Whose turn is it?",
+   "lines": [
+    {
+     "id": "d-jouer-1",
+     "who": "Félix",
+     "fr": "Est-ce que je peux jouer ?",
+     "en": "Can I play?"
+    },
+    {
+     "id": "d-jouer-2",
+     "who": "Léa",
+     "fr": "Oui, bien sûr !",
+     "en": "Yes, of course!"
+    },
+    {
+     "id": "d-jouer-3",
+     "who": "Félix",
+     "fr": "C'est à qui le tour ?",
+     "en": "Whose turn is it?"
+    },
+    {
+     "id": "d-jouer-4",
+     "who": "Léa",
+     "fr": "C'est à toi !",
+     "en": "It's your turn!"
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-jouer-1",
+    "fr": "Joue du tambour.",
+    "en": "Play the drum.",
+    "picture": "🥁"
+   },
+   {
+    "id": "a-jouer-2",
+    "fr": "Danse !",
+    "en": "Dance!",
+    "picture": "💃"
+   },
+   {
+    "id": "a-jouer-3",
+    "fr": "Chante une chanson.",
+    "en": "Sing a song.",
+    "picture": "🎤"
+   }
+  ]
+ },
+ {
+  "theme": "gens",
+  "sentences": [
+   {
+    "id": "p-gens-1",
+    "fr": "Je m'appelle Félix.",
+    "en": "My name is Félix.",
+    "picture": "👦"
+   },
+   {
+    "id": "p-gens-2",
+    "fr": "Voici ma famille.",
+    "en": "This is my family.",
+    "picture": "👨‍👩‍👧"
+   },
+   {
+    "id": "p-gens-3",
+    "fr": "Ma grand-mère est gentille.",
+    "en": "My grandmother is kind.",
+    "picture": "👵"
+   },
+   {
+    "id": "p-gens-4",
+    "fr": "Le pompier éteint le feu.",
+    "en": "The firefighter puts out the fire.",
+    "picture": "👨‍🚒"
+   }
+  ],
+  "dialogue": {
+   "fr": "Comment t'appelles-tu ?",
+   "en": "What is your name?",
+   "lines": [
+    {
+     "id": "d-gens-1",
+     "who": "Léa",
+     "fr": "Bonjour ! Comment t'appelles-tu ?",
+     "en": "Hello! What is your name?"
+    },
+    {
+     "id": "d-gens-2",
+     "who": "Félix",
+     "fr": "Je m'appelle Félix. Et toi ?",
+     "en": "My name is Félix. And you?"
+    },
+    {
+     "id": "d-gens-3",
+     "who": "Léa",
+     "fr": "Je m'appelle Léa. Ça va ?",
+     "en": "My name is Léa. How are you?"
+    },
+    {
+     "id": "d-gens-4",
+     "who": "Félix",
+     "fr": "Ça va bien, merci !",
+     "en": "I'm fine, thank you!"
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-gens-1",
+    "fr": "Dis bonjour.",
+    "en": "Say hello.",
+    "picture": "👋"
+   },
+   {
+    "id": "a-gens-2",
+    "fr": "Dis merci.",
+    "en": "Say thank you.",
+    "picture": "🙏"
+   },
+   {
+    "id": "a-gens-3",
+    "fr": "Fais un sourire.",
+    "en": "Smile.",
+    "picture": "😄"
+   }
+  ]
+ },
+ {
+  "theme": "couleurs",
+  "sentences": [
+   {
+    "id": "p-couleurs-1",
+    "fr": "J'aime le bleu.",
+    "en": "I like blue.",
+    "picture": "💙"
+   },
+   {
+    "id": "p-couleurs-2",
+    "fr": "Le soleil est jaune.",
+    "en": "The sun is yellow.",
+    "picture": "☀️"
+   },
+   {
+    "id": "p-couleurs-3",
+    "fr": "La pomme est rouge.",
+    "en": "The apple is red.",
+    "picture": "🍎"
+   },
+   {
+    "id": "p-couleurs-4",
+    "fr": "L'herbe est verte.",
+    "en": "The grass is green.",
+    "picture": "🌱"
+   }
+  ],
+  "dialogue": {
+   "fr": "Ma couleur préférée",
+   "en": "My favourite colour",
+   "lines": [
+    {
+     "id": "d-couleurs-1",
+     "who": "Enseignante",
+     "fr": "Quelle est ta couleur préférée ?",
+     "en": "What is your favourite colour?"
+    },
+    {
+     "id": "d-couleurs-2",
+     "who": "Léa",
+     "fr": "C'est le vert.",
+     "en": "It's green."
+    },
+    {
+     "id": "d-couleurs-3",
+     "who": "Enseignante",
+     "fr": "Et toi, Félix ?",
+     "en": "And you, Félix?"
+    },
+    {
+     "id": "d-couleurs-4",
+     "who": "Félix",
+     "fr": "Moi, j'aime le rouge et le noir.",
+     "en": "I like red and black."
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-couleurs-1",
+    "fr": "Touche quelque chose de rouge.",
+    "en": "Touch something red.",
+    "picture": "🔴"
+   },
+   {
+    "id": "a-couleurs-2",
+    "fr": "Montre-moi du bleu.",
+    "en": "Show me something blue.",
+    "picture": "🔵"
+   },
+   {
+    "id": "a-couleurs-3",
+    "fr": "Trouve du jaune.",
+    "en": "Find something yellow.",
+    "picture": "🟡"
+   }
+  ]
+ },
+ {
+  "theme": "nombres",
+  "sentences": [
+   {
+    "id": "p-nombres-1",
+    "fr": "Il y a trois chats.",
+    "en": "There are three cats.",
+    "picture": "🐱"
+   },
+   {
+    "id": "p-nombres-2",
+    "fr": "J'ai dix doigts.",
+    "en": "I have ten fingers.",
+    "picture": "🙌"
+   },
+   {
+    "id": "p-nombres-3",
+    "fr": "Combien de pommes ?",
+    "en": "How many apples?",
+    "picture": "🍎"
+   },
+   {
+    "id": "p-nombres-4",
+    "fr": "Un, deux, trois, partez !",
+    "en": "One, two, three, go!",
+    "picture": "🏁"
+   }
+  ],
+  "dialogue": {
+   "fr": "Combien ?",
+   "en": "How many?",
+   "lines": [
+    {
+     "id": "d-nombres-1",
+     "who": "Félix",
+     "fr": "Combien de rondelles as-tu ?",
+     "en": "How many pucks do you have?"
+    },
+    {
+     "id": "d-nombres-2",
+     "who": "Léa",
+     "fr": "J'en ai cinq.",
+     "en": "I have five."
+    },
+    {
+     "id": "d-nombres-3",
+     "who": "Félix",
+     "fr": "Moi, j'en ai huit !",
+     "en": "I have eight!"
+    },
+    {
+     "id": "d-nombres-4",
+     "who": "Léa",
+     "fr": "On en a treize !",
+     "en": "We have thirteen!"
+    }
+   ]
+  },
+  "actions": [
+   {
+    "id": "a-nombres-1",
+    "fr": "Compte jusqu'à dix.",
+    "en": "Count to ten.",
+    "picture": "🔟"
+   },
+   {
+    "id": "a-nombres-2",
+    "fr": "Saute trois fois.",
+    "en": "Jump three times.",
+    "picture": "3️⃣"
+   },
+   {
+    "id": "a-nombres-3",
+    "fr": "Montre quatre doigts.",
+    "en": "Show four fingers.",
+    "picture": "4️⃣"
+   }
+  ]
+ }
+]

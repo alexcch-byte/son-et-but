@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { phrase, type Word } from '../lib/content';
 import { playBlob, say, stop } from '../lib/audio';
-import { db, safe } from '../lib/db';
+import { saveSpeech } from '../lib/db';
 import { canRecord, record, type Recording } from '../lib/recorder';
 import { Icon, Picture, Round, Written } from './parts';
 
@@ -42,16 +42,16 @@ export function Speak({ words, onDone }: { words: Word[]; onDone: () => void }) 
   }
 
   function next(ok?: boolean) {
-    if (ok !== undefined) void safe(() => db.speech.add({ wordId: word.id, at: Date.now(), ok }), 0);
+    if (ok !== undefined) void saveSpeech(word.id, ok);
     take.current = undefined; // The recording is dropped here and never saved.
     setState('idle');
     if (at + 1 === words.length) onDone(); else setAt(at + 1);
   }
 
   return (
-    <main className="rink speak">
+    <div className="stage speak">
       <header>
-        <span />
+        <span className="count">{at + 1} / {words.length}</span>
         <button className="round quiet en" aria-label="Help in English" aria-expanded={help} onClick={() => setHelp(!help)}>EN</button>
       </header>
       <section className="centre">
@@ -83,6 +83,6 @@ export function Speak({ words, onDone }: { words: Word[]; onDone: () => void }) 
           </>
         )}
       </footer>
-    </main>
+    </div>
   );
 }
