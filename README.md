@@ -20,7 +20,7 @@ npm run build    # type check, tests, then dist/
 npm run preview  # serve the build, with offline support
 ```
 
-The microphone, offline mode and installing need HTTPS (or `localhost`). To try those on a tablet, put `dist/` on any static HTTPS host.
+The microphone, offline mode and installing need HTTPS (or `localhost`). Every push to `main` is tested and deployed to GitHub Pages: https://alexcch-byte.github.io/son-et-but/ (needs **Settings → Pages → Source** set to **GitHub Actions** once).
 
 ## Parent screen
 

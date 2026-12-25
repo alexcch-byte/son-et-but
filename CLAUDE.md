@@ -7,6 +7,7 @@ French phonics web app for a Grade 1 French immersion student (Alberta), to grow
 - `npm run dev` · `npm test` · `npm run typecheck`
 - `npm run build` runs the type check and tests first. Run it before calling work done.
 - `npm run build:single` makes one self-contained HTML file in `dist-single/` (no service worker)
+- Pushing to `main` deploys to https://alexcch-byte.github.io/son-et-but/ (`.github/workflows/deploy.yml`). It is served from a subfolder, so keep every path relative.
 
 ## Rules decided with the owner
 
