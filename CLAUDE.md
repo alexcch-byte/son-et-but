@@ -19,18 +19,19 @@ The layout and look follow the owner's Mandarin app (github.com/alexcch-byte/man
 - Child-facing text and speech are in French, with picture cues. English is off by default and one tap away. Use `<T fr en>` for labels.
 - Nouns always come with their article.
 - Every game and the mission end by themselves. No streaks, timers, ads or losing. (The Mandarin app has a streak and a play-time limit; they were left out here on purpose.) Rewards build something (the team).
-- Mistakes get contrast (hear the sound you picked, then the word), not a buzzer.
+- Mistakes get contrast (hear the sound you picked, then the word), not a buzzer. Except in grammar: **only the correct sentence is ever said aloud.**
+- Grammar questions must have one right answer. *Aujourd'hui* was left out of hier/demain because it fits both.
 - Stories, when added, may use only graphemes and sight words already taught, enforced at build time. A fluent speaker approves each one.
 - This repo is public: no names, ages, schools or photos of children in it.
 
 ## Map
 
-- `src/content/` `words.json` every word once · `themes.json` · `lessons.json` sentences, dialogue and actions for each theme · `sounds.json` net pairs · `phrases.json` spoken instructions
+- `src/content/` `words.json` every word once · `themes.json` · `lessons.json` sentences, dialogue and actions for each theme · `grammar.json` rules and sentences (le/la takes its nouns from `words.json`) · `sounds.json` net pairs · `phrases.json` spoken instructions
 - `src/lib/content.ts` loads these; `contentErrors` checks them in the tests
 - `src/lib/audio.ts` playback. `say` is French only (games); `hear` adds the English when it is on (lessons)
 - `src/lib/scheduler.ts` FSRS review and question picking · `src/lib/db.ts` Dexie storage, backup · `src/lib/settings.ts` slow, English, lesson, reward
 - `src/lib/progress.ts` stars, team and review list. All of it is **worked out from saved history**, so there are no separate counters to keep in step
-- `src/components/` `Lesson` (tabs), `Trace`, `Recorder`, `Games` (hub, levels, finish), `Quiz` (easy, balloon, maze), `Memory`, `Build` (words, sentences), `Game` (nets), `Mission`, `Speak`, `Team`, `Parent`
+- `src/components/` `Lesson` (tabs), `Trace`, `Recorder`, `Games` (hub, levels, finish), `Quiz` (easy, balloon, maze), `Memory`, `Build` (words, sentences), `Game` (nets), `Grammar` (opened from the header or the hub), `Scene`, `Mission`, `Speak`, `Team`, `Parent`
 
 ## Adding words
 
@@ -40,7 +41,7 @@ The layout and look follow the owner's Mandarin app (github.com/alexcch-byte/man
 4. Run `make_audio.py <voice> --ipa` and **read the pronunciations**. Put mistakes in `FIXES`. Then run it without `--ipa`; it makes only missing clips. Run it again with an English voice and `--english`.
 5. `npm test`
 
-Sentences and actions work the same way, in `lessons.json`. Lines of three to six words are picked up by the sentence builder.
+Sentences and actions work the same way, in `lessons.json`. Lines of three to six words are picked up by the sentence builder. Grammar items work the same way, in `grammar.json`; clip ids are `g-<unit>-<n>`, so add new items at the end.
 
 ## Things that will bite
 
@@ -54,11 +55,11 @@ Sentences and actions work the same way, in `lessons.json`. Lines of three to si
 
 ## Status and next steps
 
-Version 0.3: 225 words and 14 lessons, five sound pairs, seven games. Tested in desktop Chromium only.
+Version 0.4: 225 words and 14 lessons, 12 grammar lessons, five sound pairs, seven games. Tested in desktop Chromium only.
 
-1. **GitHub Pages:** needs Settings → Pages → Source set to GitHub Actions once, or the deploy fails at "configure-pages".
+1. GitHub Pages is on; every push to `main` goes live. The first launch saves over 1,000 small files before offline works.
 2. **Check on the real tablet:** sound, microphone, offline, progress after a restart. Safari/iPadOS is untested.
-3. **Voices and wording:** a fluent Canadian French speaker should read `lessons.json`, listen to the clips and record over the weak ones.
+3. **Voices and wording:** a fluent Canadian French speaker should read `lessons.json` and `grammar.json`, listen to the clips and record over the weak ones.
 4. **Reading:** sight words, then short stories.
 5. Two-week trial. Question to answer: can he read *new* words that use the taught graphemes?
 6. From the Mandarin app, not done: culture pages, printable sheets, weekly homework lessons.

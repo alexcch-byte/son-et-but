@@ -14,7 +14,7 @@ import { T } from './components/parts';
 
 export function App() {
   const { slow, english, lesson } = useSettings();
-  const [view, setView] = useState<'games' | 'team' | 'mission' | 'parent'>();
+  const [view, setView] = useState<'games' | 'grammar' | 'team' | 'mission' | 'parent'>();
   const [tab, setTab] = useState<TabId>('mots');
   const [saying, setSaying] = useState<Saying>();
   const [silent, setSilent] = useState(false);
@@ -43,6 +43,7 @@ export function App() {
       <header className="appbar"><div>
         <h1><span aria-hidden="true">🐧</span> Son et but !</h1>
         <button className="pill purple" onClick={() => open('games')}><T fr="🎮 Les jeux" en="Games" /></button>
+        <button className="pill blue" onClick={() => open('grammar')}><T fr="🧠 La grammaire" en="Grammar" /></button>
         <button className="pill red" onClick={() => open('team')}><T fr="🏅 Mon équipe" en="My team" /></button>
         <button className={`pill ${slow ? 'on' : ''}`} aria-pressed={slow} onClick={() => change({ slow: !slow })}><T fr={`🐢 Lent : ${slow ? 'oui' : 'non'}`} en={`Slow: ${slow ? 'on' : 'off'}`} /></button>
         <button className={`pill ${english ? 'on' : ''}`} aria-pressed={english} lang="en" onClick={() => change({ english: !english })}>🇬🇧 English: {english ? 'on' : 'off'}</button>
@@ -58,6 +59,7 @@ export function App() {
         <HoldButton onHeld={() => open('parent')} />
       </main>
       {view === 'games' && <Games onClose={close} />}
+      {view === 'grammar' && <Games first="grammar" onClose={close} />}
       {view === 'team' && <Team onClose={close} onMission={() => open('mission')} onParents={() => open('parent')} />}
       {view === 'mission' && <Mission onClose={close} onTeam={() => open('team')} />}
       {saying && <Recorder item={saying} onClose={() => setSaying(undefined)} />}

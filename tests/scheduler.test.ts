@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { confusableWith, soundKey, themes, units, vocabKey } from '../src/lib/content';
+import { confusableWith, grammar, soundKey, themes, units, vocabKey } from '../src/lib/content';
 import { makeMaze } from '../src/lib/maze';
 import { countStars, missionDone, noProgress, team, toReview } from '../src/lib/progress';
-import { isKnown, pickSounds, pickVocab, review } from '../src/lib/scheduler';
+import { isKnown, pickGrammar, pickSounds, pickVocab, review } from '../src/lib/scheduler';
 
 const now = new Date('2027-01-10T17:00:00Z');
 const day = 86400000;
@@ -93,4 +93,11 @@ it('makes mazes whose way through has no walls', () => {
       expect(cells[pr][pc][c > pc ? 'e' : c < pc ? 'w' : r > pr ? 's' : 'n']).toBe(false);
     });
   }
+});
+
+it.each(grammar)('grammar $id: eight different questions, balanced when there are two answers', (u) => {
+  const turns = pickGrammar(u, [], 8, now);
+  expect(new Set(turns.map((t) => t.id)).size).toBe(8);
+  const answers = [...new Set(u.items.map((i) => i.answer))];
+  if (answers.length === 2) expect(turns.filter((t) => t.answer === answers[0])).toHaveLength(4);
 });

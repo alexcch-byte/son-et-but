@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react';
 import {
-  buildable, getWord, lessonFor, lineKey, spellable, spellKey, themes, tiles, units, type SoundUnit, type Theme, type Word,
+  buildable, getWord, grammar, lessonFor, lineKey, spellable, spellKey, themes, tiles, units, type GrammarItem, type GrammarUnit, type SoundUnit, type Theme, type Word,
 } from '../lib/content';
 import { say } from '../lib/audio';
 import { saveSession } from '../lib/db';
 import { bestStars, loadProgress, starsFor, useProgress } from '../lib/progress';
-import { goRound, pickSounds, pickVocab, shuffle, type SoundTurn, type VocabTurn } from '../lib/scheduler';
+import { goRound, pickGrammar, pickSounds, pickVocab, shuffle, type SoundTurn, type VocabTurn } from '../lib/scheduler';
 import type { Maze } from '../lib/maze';
 import { Build, type Puzzle } from './Build';
 import { Game as Nets } from './Game';
+import { Grammar } from './Grammar';
 import { Memory } from './Memory';
 import { newMaze, Quiz } from './Quiz';
 import { Icon, Picture, Stars, T } from './parts';
 
-export type GameId = 'easy' | 'memory' | 'balloon' | 'maze' | 'nets' | 'word' | 'phrase';
+export type GameId = 'easy' | 'memory' | 'balloon' | 'maze' | 'nets' | 'word' | 'phrase' | 'grammar';
+type Level = SoundUnit | Theme | GrammarUnit;
 const games: { id: GameId; emoji: string; fr: string; en: string; about: string; aboutEn: string }[] = [
   { id: 'nets', emoji: '🏒', fr: 'Les filets', en: 'Sound nets', about: 'Quel son entends-tu ?', aboutEn: 'Which sound do you hear?' },
   { id: 'easy', emoji: '👆', fr: 'Touche l’image', en: 'Easy pick', about: 'Écoute et trouve l’image.', aboutEn: 'Listen and find the picture.' },
@@ -22,15 +24,17 @@ const games: { id: GameId; emoji: string; fr: string; en: string; about: string;
   { id: 'maze', emoji: '🐧', fr: 'Le labyrinthe', en: 'Maze', about: 'Aide le manchot à se rendre au but.', aboutEn: 'Help the penguin reach the net.' },
   { id: 'word', emoji: '🔤', fr: 'Construis le mot', en: 'Word builder', about: 'Mets les lettres en ordre.', aboutEn: 'Put the letters in order.' },
   { id: 'phrase', emoji: '🧱', fr: 'Construis la phrase', en: 'Sentence builder', about: 'Mets les mots en ordre.', aboutEn: 'Put the words in order.' },
+  { id: 'grammar', emoji: '🧠', fr: 'La grammaire', en: 'Grammar', about: 'Choisis le bon petit mot.', aboutEn: 'Learn a rule, then choose the right word.' },
 ];
 
 export const wordPuzzle = (w: Word): Puzzle => ({ id: w.id, key: spellKey(w.id), pieces: w.graphemes, article: w.article, picture: w.picture, en: w.en });
-type Round = { game: 'nets'; unit: SoundUnit; turns: SoundTurn[] } | { game: 'easy' | 'balloon' | 'maze'; turns: VocabTurn[]; maze?: Maze }
+type Round = { game: 'grammar'; unit: GrammarUnit; turns: GrammarItem[] } | { game: 'nets'; unit: SoundUnit; turns: SoundTurn[] } | { game: 'easy' | 'balloon' | 'maze'; turns: VocabTurn[]; maze?: Maze }
   | { game: 'memory'; words: string[] } | { game: 'word' | 'phrase'; puzzles: Puzzle[] };
 
-async function newRound(game: GameId, level: SoundUnit | Theme): Promise<Round> {
+async function newRound(game: GameId, level: Level): Promise<Round> {
   const { cards } = await loadProgress();
   if ('sounds' in level) return { game: 'nets', unit: level, turns: pickSounds(level, cards) };
+  if ('items' in level) return { game: 'grammar', unit: level, turns: pickGrammar(level, cards) };
   if (game === 'word') return { game, puzzles: goRound(spellable(level), 5).map(wordPuzzle) };
   if (game === 'phrase') return { game, puzzles: shuffle(buildable(lessonFor(level.id))).slice(0, 5)
     .map((l) => ({ id: l.id, key: lineKey(l.id), pieces: tiles(l.fr), picture: l.picture, en: l.en })) };
@@ -39,22 +43,23 @@ async function newRound(game: GameId, level: SoundUnit | Theme): Promise<Round> 
   return { game: game as 'easy', turns: pickVocab(level, cards, maze ? maze.path.length - 1 : 8).turns, maze };
 }
 
-export function Games({ onClose }: { onClose: () => void }) {
-  const [game, setGame] = useState<GameId>();
+/** first opens one game straight away; Back from its levels then closes. */
+export function Games({ first, onClose }: { first?: GameId; onClose: () => void }) {
+  const [game, setGame] = useState<GameId | undefined>(first);
   const [index, setIndex] = useState<number>();
   const [round, setRound] = useState<Round>();
   const [won, setWon] = useState<number>();
   const progress = useProgress();
   const best = bestStars(progress.sessions);
   const info = games.find((g) => g.id === game);
-  const levels: (SoundUnit | Theme)[] = !game ? [] : game === 'nets' ? units : game === 'phrase' ? themes.filter((t) => buildable(lessonFor(t.id)).length >= 3) : themes.filter((t) => game !== 'word' || spellable(t).length >= 5);
+  const levels: Level[] = !game ? [] : game === 'grammar' ? grammar : game === 'nets' ? units : game === 'phrase' ? themes.filter((t) => buildable(lessonFor(t.id)).length >= 3) : themes.filter((t) => game !== 'word' || spellable(t).length >= 5);
 
   async function start(i: number) {
     setIndex(i);
     setWon(undefined);
     setRound(undefined);
     const level = levels[i];
-    if (!('sounds' in level)) void say(`theme-${level.id}`);
+    if ('words' in level) void say(`theme-${level.id}`);
     setRound(await newRound(game!, level));
   }
   function finish(stars: number, firstTry: number, total: number) {
@@ -62,14 +67,14 @@ export function Games({ onClose }: { onClose: () => void }) {
     void say('bravo');
     void saveSession({ game, level: `${game}:${levels[index!].id}`, stars, firstTry, total });
   }
-  const back = () => { if (round || index !== undefined) { setRound(undefined); setIndex(undefined); setWon(undefined); } else if (game) setGame(undefined); else onClose(); };
-  const label = (l: SoundUnit | Theme) => 'sounds' in l ? l.sounds.map((s) => s.id).join(' / ') : l.fr;
+  const back = () => { if (round || index !== undefined) { setRound(undefined); setIndex(undefined); setWon(undefined); } else if (game && !first) setGame(undefined); else onClose(); };
+  const label = (l: Level) => 'sounds' in l ? l.sounds.map((s) => s.id).join(' / ') : l.fr;
 
   const level = index === undefined ? undefined : levels[index];
   const from = (total: number) => (first: number) => finish(starsFor(total - first), first, total);
   return (
     <div className="overlay">
-      <TopBar title={level ? label(level) : info ? info.fr : 'Les jeux'} emoji={info?.emoji ?? '🎮'} close={!game} onBack={back} />
+      <TopBar title={level ? label(level) : info ? info.fr : 'Les jeux'} emoji={info?.emoji ?? '🎮'} close={!game || (!!first && !level)} onBack={back} />
       {!game && <div className="body">
         <div className="hub">{games.map((g) => (
           <button key={g.id} onClick={() => setGame(g.id)}><span className="picture">{g.emoji}</span><b><T fr={g.fr} en={g.en} /></b><T fr={g.about} en={g.aboutEn} /></button>))}</div>
@@ -84,7 +89,8 @@ export function Games({ onClose }: { onClose: () => void }) {
           </button>))}</div>
       </div>}
       {level && won === undefined && round && (
-        round.game === 'nets' ? <Nets unit={round.unit} turns={round.turns} onDone={from(round.turns.length)} />
+        round.game === 'grammar' ? <Grammar unit={round.unit} turns={round.turns} onDone={from(round.turns.length)} />
+          : round.game === 'nets' ? <Nets unit={round.unit} turns={round.turns} onDone={from(round.turns.length)} />
           : round.game === 'memory' ? <Memory words={round.words} onDone={(stars) => finish(stars, round.words.length, round.words.length)} />
           : round.game === 'word' || round.game === 'phrase' ? <Build kind={round.game} puzzles={round.puzzles} onDone={from(round.puzzles.length)} />
           : 'turns' in round && <Quiz look={round.game} turns={round.turns} maze={round.maze} onDone={from(round.turns.length)} />)}

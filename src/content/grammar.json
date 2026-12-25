@@ -1,0 +1,1697 @@
+[
+ {
+  "id": "le-la",
+  "fr": "Le ou la ?",
+  "en": "le or la",
+  "picture": "🔵🔴",
+  "grade": 1,
+  "rule": {
+   "id": "gr-le-la",
+   "fr": "Chaque nom a son petit mot : le ou la.",
+   "en": "Every noun has its own little word: le or la. Learn them together."
+  },
+  "items": []
+ },
+ {
+  "id": "un-une",
+  "fr": "Un ou une ?",
+  "en": "un or une",
+  "picture": "1️⃣",
+  "grade": 1,
+  "rule": {
+   "id": "gr-un-une",
+   "fr": "Avec le, on dit un. Avec la, on dit une.",
+   "en": "Words with le take un. Words with la take une."
+  },
+  "items": [
+   {
+    "id": "g-un-une-1",
+    "before": "",
+    "answer": "un",
+    "after": " chat",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🐱",
+    "en": "a cat"
+   },
+   {
+    "id": "g-un-une-2",
+    "before": "",
+    "answer": "un",
+    "after": " chien",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🐶",
+    "en": "a dog"
+   },
+   {
+    "id": "g-un-une-3",
+    "before": "",
+    "answer": "un",
+    "after": " lapin",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🐰",
+    "en": "a rabbit"
+   },
+   {
+    "id": "g-un-une-4",
+    "before": "",
+    "answer": "un",
+    "after": " lion",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🦁",
+    "en": "a lion"
+   },
+   {
+    "id": "g-un-une-5",
+    "before": "",
+    "answer": "un",
+    "after": " vélo",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🚲",
+    "en": "a bicycle"
+   },
+   {
+    "id": "g-un-une-6",
+    "before": "",
+    "answer": "un",
+    "after": " livre",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "📕",
+    "en": "a book"
+   },
+   {
+    "id": "g-un-une-7",
+    "before": "",
+    "answer": "un",
+    "after": " ours",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🐻",
+    "en": "a bear"
+   },
+   {
+    "id": "g-un-une-8",
+    "before": "",
+    "answer": "un",
+    "after": " avion",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "✈️",
+    "en": "an airplane"
+   },
+   {
+    "id": "g-un-une-9",
+    "before": "",
+    "answer": "un",
+    "after": " oiseau",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🐦",
+    "en": "a bird"
+   },
+   {
+    "id": "g-un-une-10",
+    "before": "",
+    "answer": "un",
+    "after": " crayon",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "✏️",
+    "en": "a pencil"
+   },
+   {
+    "id": "g-un-une-11",
+    "before": "",
+    "answer": "une",
+    "after": " vache",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🐮",
+    "en": "a cow"
+   },
+   {
+    "id": "g-un-une-12",
+    "before": "",
+    "answer": "une",
+    "after": " pomme",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🍎",
+    "en": "an apple"
+   },
+   {
+    "id": "g-un-une-13",
+    "before": "",
+    "answer": "une",
+    "after": " robe",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "👗",
+    "en": "a dress"
+   },
+   {
+    "id": "g-un-une-14",
+    "before": "",
+    "answer": "une",
+    "after": " tortue",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🐢",
+    "en": "a turtle"
+   },
+   {
+    "id": "g-un-une-15",
+    "before": "",
+    "answer": "une",
+    "after": " banane",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🍌",
+    "en": "a banana"
+   },
+   {
+    "id": "g-un-une-16",
+    "before": "",
+    "answer": "une",
+    "after": " fusée",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🚀",
+    "en": "a rocket"
+   },
+   {
+    "id": "g-un-une-17",
+    "before": "",
+    "answer": "une",
+    "after": " école",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🏫",
+    "en": "a school"
+   },
+   {
+    "id": "g-un-une-18",
+    "before": "",
+    "answer": "une",
+    "after": " étoile",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "⭐",
+    "en": "a star"
+   },
+   {
+    "id": "g-un-une-19",
+    "before": "",
+    "answer": "une",
+    "after": " orange",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🍊",
+    "en": "an orange"
+   },
+   {
+    "id": "g-un-une-20",
+    "before": "",
+    "answer": "une",
+    "after": " araignée",
+    "options": [
+     "un",
+     "une"
+    ],
+    "picture": "🕷️",
+    "en": "a spider"
+   }
+  ]
+ },
+ {
+  "id": "les",
+  "fr": "Un ou plusieurs ?",
+  "en": "one or many",
+  "picture": "🐱🐱",
+  "grade": 1,
+  "rule": {
+   "id": "gr-les",
+   "fr": "Quand il y en a plusieurs, on dit les.",
+   "en": "When there is more than one, say les."
+  },
+  "items": [
+   {
+    "id": "g-les-1",
+    "before": "",
+    "answer": "les",
+    "after": " chats",
+    "options": [
+     "le",
+     "les"
+    ],
+    "picture": "🐱🐱🐱",
+    "en": "the cats"
+   },
+   {
+    "id": "g-les-2",
+    "before": "",
+    "answer": "le",
+    "after": " lapin",
+    "options": [
+     "le",
+     "les"
+    ],
+    "picture": "🐰",
+    "en": "the rabbit"
+   },
+   {
+    "id": "g-les-3",
+    "before": "",
+    "answer": "les",
+    "after": " vaches",
+    "options": [
+     "la",
+     "les"
+    ],
+    "picture": "🐮🐮🐮",
+    "en": "the cows"
+   },
+   {
+    "id": "g-les-4",
+    "before": "",
+    "answer": "la",
+    "after": " poule",
+    "options": [
+     "la",
+     "les"
+    ],
+    "picture": "🐔",
+    "en": "the hen"
+   },
+   {
+    "id": "g-les-5",
+    "before": "",
+    "answer": "les",
+    "after": " lions",
+    "options": [
+     "le",
+     "les"
+    ],
+    "picture": "🦁🦁",
+    "en": "the lions"
+   },
+   {
+    "id": "g-les-6",
+    "before": "",
+    "answer": "le",
+    "after": " cochon",
+    "options": [
+     "le",
+     "les"
+    ],
+    "picture": "🐷",
+    "en": "the pig"
+   },
+   {
+    "id": "g-les-7",
+    "before": "",
+    "answer": "les",
+    "after": " tortues",
+    "options": [
+     "la",
+     "les"
+    ],
+    "picture": "🐢🐢🐢",
+    "en": "the turtles"
+   },
+   {
+    "id": "g-les-8",
+    "before": "",
+    "answer": "la",
+    "after": " pomme",
+    "options": [
+     "la",
+     "les"
+    ],
+    "picture": "🍎",
+    "en": "the apple"
+   },
+   {
+    "id": "g-les-9",
+    "before": "",
+    "answer": "les",
+    "after": " bananes",
+    "options": [
+     "la",
+     "les"
+    ],
+    "picture": "🍌🍌",
+    "en": "the bananas"
+   },
+   {
+    "id": "g-les-10",
+    "before": "",
+    "answer": "le",
+    "after": " livre",
+    "options": [
+     "le",
+     "les"
+    ],
+    "picture": "📕",
+    "en": "the book"
+   }
+  ]
+ },
+ {
+  "id": "il-elle",
+  "fr": "Il ou elle ?",
+  "en": "he or she",
+  "picture": "👦👧",
+  "grade": 1,
+  "rule": {
+   "id": "gr-il-elle",
+   "fr": "Pour un garçon, on dit il. Pour une fille, on dit elle.",
+   "en": "For a boy, say il. For a girl, say elle."
+  },
+  "items": [
+   {
+    "id": "g-il-elle-1",
+    "before": "",
+    "answer": "Il",
+    "after": " mange une pomme.",
+    "options": [
+     "Il",
+     "Elle"
+    ],
+    "picture": "👦🍎",
+    "en": "He is eating an apple."
+   },
+   {
+    "id": "g-il-elle-2",
+    "before": "",
+    "answer": "Elle",
+    "after": " lit un livre.",
+    "options": [
+     "Il",
+     "Elle"
+    ],
+    "picture": "👧📕",
+    "en": "She is reading a book."
+   },
+   {
+    "id": "g-il-elle-3",
+    "before": "",
+    "answer": "Il",
+    "after": " joue au hockey.",
+    "options": [
+     "Il",
+     "Elle"
+    ],
+    "picture": "👦🏒",
+    "en": "He is playing hockey."
+   },
+   {
+    "id": "g-il-elle-4",
+    "before": "",
+    "answer": "Elle",
+    "after": " boit du lait.",
+    "options": [
+     "Il",
+     "Elle"
+    ],
+    "picture": "👧🥛",
+    "en": "She is drinking milk."
+   },
+   {
+    "id": "g-il-elle-5",
+    "before": "",
+    "answer": "Il",
+    "after": " fait du vélo.",
+    "options": [
+     "Il",
+     "Elle"
+    ],
+    "picture": "👴🚲",
+    "en": "He is riding a bicycle."
+   },
+   {
+    "id": "g-il-elle-6",
+    "before": "",
+    "answer": "Elle",
+    "after": " chante.",
+    "options": [
+     "Il",
+     "Elle"
+    ],
+    "picture": "👵🎤",
+    "en": "She is singing."
+   },
+   {
+    "id": "g-il-elle-7",
+    "before": "",
+    "answer": "Il",
+    "after": " joue du piano.",
+    "options": [
+     "Il",
+     "Elle"
+    ],
+    "picture": "👦🎹",
+    "en": "He is playing the piano."
+   },
+   {
+    "id": "g-il-elle-8",
+    "before": "",
+    "answer": "Elle",
+    "after": " a un chat.",
+    "options": [
+     "Il",
+     "Elle"
+    ],
+    "picture": "👧🐱",
+    "en": "She has a cat."
+   },
+   {
+    "id": "g-il-elle-9",
+    "before": "",
+    "answer": "Il",
+    "after": " a un chien.",
+    "options": [
+     "Il",
+     "Elle"
+    ],
+    "picture": "👴🐶",
+    "en": "He has a dog."
+   },
+   {
+    "id": "g-il-elle-10",
+    "before": "",
+    "answer": "Elle",
+    "after": " patine.",
+    "options": [
+     "Il",
+     "Elle"
+    ],
+    "picture": "👧⛸️",
+    "en": "She is skating."
+   }
+  ]
+ },
+ {
+  "id": "mon-ma-mes",
+  "fr": "Mon, ma ou mes ?",
+  "en": "my",
+  "picture": "🎒",
+  "grade": 1,
+  "rule": {
+   "id": "gr-mon-ma-mes",
+   "fr": "Le vélo, mon vélo. La robe, ma robe. Les gants, mes gants.",
+   "en": "Le becomes mon, la becomes ma, les becomes mes. They all mean my."
+  },
+  "items": [
+   {
+    "id": "g-mon-ma-mes-1",
+    "before": "C'est ",
+    "answer": "mon",
+    "after": " chat.",
+    "options": [
+     "mon",
+     "ma",
+     "mes"
+    ],
+    "picture": "🐱",
+    "en": "This is my cat."
+   },
+   {
+    "id": "g-mon-ma-mes-2",
+    "before": "C'est ",
+    "answer": "ma",
+    "after": " maison.",
+    "options": [
+     "mon",
+     "ma",
+     "mes"
+    ],
+    "picture": "🏠",
+    "en": "This is my house."
+   },
+   {
+    "id": "g-mon-ma-mes-3",
+    "before": "Ce sont ",
+    "answer": "mes",
+    "after": " bottes.",
+    "options": [
+     "mon",
+     "ma",
+     "mes"
+    ],
+    "picture": "👢",
+    "en": "These are my boots."
+   },
+   {
+    "id": "g-mon-ma-mes-4",
+    "before": "C'est ",
+    "answer": "mon",
+    "after": " vélo.",
+    "options": [
+     "mon",
+     "ma",
+     "mes"
+    ],
+    "picture": "🚲",
+    "en": "This is my bicycle."
+   },
+   {
+    "id": "g-mon-ma-mes-5",
+    "before": "C'est ",
+    "answer": "ma",
+    "after": " robe.",
+    "options": [
+     "mon",
+     "ma",
+     "mes"
+    ],
+    "picture": "👗",
+    "en": "This is my dress."
+   },
+   {
+    "id": "g-mon-ma-mes-6",
+    "before": "Ce sont ",
+    "answer": "mes",
+    "after": " souliers.",
+    "options": [
+     "mon",
+     "ma",
+     "mes"
+    ],
+    "picture": "👟",
+    "en": "These are my shoes."
+   },
+   {
+    "id": "g-mon-ma-mes-7",
+    "before": "C'est ",
+    "answer": "mon",
+    "after": " chapeau.",
+    "options": [
+     "mon",
+     "ma",
+     "mes"
+    ],
+    "picture": "🎩",
+    "en": "This is my hat."
+   },
+   {
+    "id": "g-mon-ma-mes-8",
+    "before": "C'est ",
+    "answer": "ma",
+    "after": " grand-mère.",
+    "options": [
+     "mon",
+     "ma",
+     "mes"
+    ],
+    "picture": "👵",
+    "en": "This is my grandmother."
+   },
+   {
+    "id": "g-mon-ma-mes-9",
+    "before": "Ce sont ",
+    "answer": "mes",
+    "after": " crayons.",
+    "options": [
+     "mon",
+     "ma",
+     "mes"
+    ],
+    "picture": "✏️✏️",
+    "en": "These are my pencils."
+   },
+   {
+    "id": "g-mon-ma-mes-10",
+    "before": "C'est ",
+    "answer": "mon",
+    "after": " livre.",
+    "options": [
+     "mon",
+     "ma",
+     "mes"
+    ],
+    "picture": "📕",
+    "en": "This is my book."
+   }
+  ]
+ },
+ {
+  "id": "ou-est",
+  "fr": "Où est le chat ?",
+  "en": "where is it?",
+  "picture": "📦",
+  "grade": 1,
+  "rule": {
+   "id": "gr-ou-est",
+   "fr": "Sur, sous, dans, devant, derrière : ces mots disent où.",
+   "en": "On, under, in, in front of, behind: these words tell us where."
+  },
+  "items": [
+   {
+    "id": "g-ou-est-1",
+    "before": "Le chat est ",
+    "answer": "sur",
+    "after": " la table.",
+    "options": [
+     "sur",
+     "sous",
+     "devant"
+    ],
+    "picture": "🐱",
+    "en": "The cat is on the table.",
+    "scene": "sur"
+   },
+   {
+    "id": "g-ou-est-2",
+    "before": "Le chat est ",
+    "answer": "sous",
+    "after": " la table.",
+    "options": [
+     "sur",
+     "sous",
+     "derrière"
+    ],
+    "picture": "🐱",
+    "en": "The cat is under the table.",
+    "scene": "sous"
+   },
+   {
+    "id": "g-ou-est-3",
+    "before": "Le chat est ",
+    "answer": "dans",
+    "after": " la boîte.",
+    "options": [
+     "dans",
+     "sous",
+     "à côté de"
+    ],
+    "picture": "🐱",
+    "en": "The cat is in the box.",
+    "scene": "dans"
+   },
+   {
+    "id": "g-ou-est-4",
+    "before": "Le chat est ",
+    "answer": "devant",
+    "after": " la boîte.",
+    "options": [
+     "devant",
+     "derrière",
+     "dans"
+    ],
+    "picture": "🐱",
+    "en": "The cat is in front of the box.",
+    "scene": "devant"
+   },
+   {
+    "id": "g-ou-est-5",
+    "before": "Le chat est ",
+    "answer": "derrière",
+    "after": " la boîte.",
+    "options": [
+     "devant",
+     "derrière",
+     "dans"
+    ],
+    "picture": "🐱",
+    "en": "The cat is behind the box.",
+    "scene": "derriere"
+   },
+   {
+    "id": "g-ou-est-6",
+    "before": "Le chat est ",
+    "answer": "à côté de",
+    "after": " la boîte.",
+    "options": [
+     "à côté de",
+     "sur",
+     "dans"
+    ],
+    "picture": "🐱",
+    "en": "The cat is beside the box.",
+    "scene": "cote"
+   },
+   {
+    "id": "g-ou-est-7",
+    "before": "Le chien est ",
+    "answer": "sur",
+    "after": " la table.",
+    "options": [
+     "sur",
+     "sous",
+     "devant"
+    ],
+    "picture": "🐶",
+    "en": "The dog is on the table.",
+    "scene": "sur"
+   },
+   {
+    "id": "g-ou-est-8",
+    "before": "Le chien est ",
+    "answer": "sous",
+    "after": " la table.",
+    "options": [
+     "sur",
+     "sous",
+     "derrière"
+    ],
+    "picture": "🐶",
+    "en": "The dog is under the table.",
+    "scene": "sous"
+   },
+   {
+    "id": "g-ou-est-9",
+    "before": "Le chien est ",
+    "answer": "dans",
+    "after": " la boîte.",
+    "options": [
+     "dans",
+     "sous",
+     "à côté de"
+    ],
+    "picture": "🐶",
+    "en": "The dog is in the box.",
+    "scene": "dans"
+   },
+   {
+    "id": "g-ou-est-10",
+    "before": "Le chien est ",
+    "answer": "devant",
+    "after": " la boîte.",
+    "options": [
+     "devant",
+     "derrière",
+     "dans"
+    ],
+    "picture": "🐶",
+    "en": "The dog is in front of the box.",
+    "scene": "devant"
+   },
+   {
+    "id": "g-ou-est-11",
+    "before": "Le chien est ",
+    "answer": "derrière",
+    "after": " la boîte.",
+    "options": [
+     "devant",
+     "derrière",
+     "dans"
+    ],
+    "picture": "🐶",
+    "en": "The dog is behind the box.",
+    "scene": "derriere"
+   },
+   {
+    "id": "g-ou-est-12",
+    "before": "Le chien est ",
+    "answer": "à côté de",
+    "after": " la boîte.",
+    "options": [
+     "à côté de",
+     "sur",
+     "dans"
+    ],
+    "picture": "🐶",
+    "en": "The dog is beside the box.",
+    "scene": "cote"
+   }
+  ]
+ },
+ {
+  "id": "etre",
+  "fr": "Le verbe être",
+  "en": "to be",
+  "picture": "😀",
+  "grade": 2,
+  "rule": {
+   "id": "gr-etre",
+   "fr": "Je suis, tu es, il est, nous sommes, vous êtes, elles sont.",
+   "en": "I am, you are, he is, we are, you are, they are."
+  },
+  "items": [
+   {
+    "id": "g-etre-1",
+    "before": "Je ",
+    "answer": "suis",
+    "after": " content.",
+    "options": [
+     "suis",
+     "es",
+     "est"
+    ],
+    "picture": "😀",
+    "en": "I am happy."
+   },
+   {
+    "id": "g-etre-2",
+    "before": "Tu ",
+    "answer": "es",
+    "after": " mon ami.",
+    "options": [
+     "suis",
+     "es",
+     "est"
+    ],
+    "picture": "🤝",
+    "en": "You are my friend."
+   },
+   {
+    "id": "g-etre-3",
+    "before": "Le chat ",
+    "answer": "est",
+    "after": " petit.",
+    "options": [
+     "suis",
+     "es",
+     "est"
+    ],
+    "picture": "🐱",
+    "en": "The cat is small."
+   },
+   {
+    "id": "g-etre-4",
+    "before": "La girafe ",
+    "answer": "est",
+    "after": " grande.",
+    "options": [
+     "suis",
+     "est",
+     "sont"
+    ],
+    "picture": "🦒",
+    "en": "The giraffe is tall."
+   },
+   {
+    "id": "g-etre-5",
+    "before": "Nous ",
+    "answer": "sommes",
+    "after": " à l'école.",
+    "options": [
+     "sommes",
+     "êtes",
+     "sont"
+    ],
+    "picture": "🏫",
+    "en": "We are at school."
+   },
+   {
+    "id": "g-etre-6",
+    "before": "Vous ",
+    "answer": "êtes",
+    "after": " gentils.",
+    "options": [
+     "sommes",
+     "êtes",
+     "sont"
+    ],
+    "picture": "😊",
+    "en": "You are kind."
+   },
+   {
+    "id": "g-etre-7",
+    "before": "Ils ",
+    "answer": "sont",
+    "after": " dans l'autobus.",
+    "options": [
+     "sommes",
+     "êtes",
+     "sont"
+    ],
+    "picture": "🚌",
+    "en": "They are on the bus."
+   },
+   {
+    "id": "g-etre-8",
+    "before": "Les pommes ",
+    "answer": "sont",
+    "after": " rouges.",
+    "options": [
+     "est",
+     "êtes",
+     "sont"
+    ],
+    "picture": "🍎🍎",
+    "en": "The apples are red."
+   },
+   {
+    "id": "g-etre-9",
+    "before": "Je ",
+    "answer": "suis",
+    "after": " à la maison.",
+    "options": [
+     "suis",
+     "es",
+     "sont"
+    ],
+    "picture": "🏠",
+    "en": "I am at home."
+   },
+   {
+    "id": "g-etre-10",
+    "before": "Elle ",
+    "answer": "est",
+    "after": " malade.",
+    "options": [
+     "suis",
+     "est",
+     "sont"
+    ],
+    "picture": "🤒",
+    "en": "She is sick."
+   }
+  ]
+ },
+ {
+  "id": "avoir",
+  "fr": "Le verbe avoir",
+  "en": "to have",
+  "picture": "🎁",
+  "grade": 2,
+  "rule": {
+   "id": "gr-avoir",
+   "fr": "J'ai, tu as, il a, nous avons, vous avez, elles ont.",
+   "en": "I have, you have, he has, we have, you have, they have."
+  },
+  "items": [
+   {
+    "id": "g-avoir-1",
+    "before": "J'",
+    "answer": "ai",
+    "after": " un chat.",
+    "options": [
+     "ai",
+     "as",
+     "a"
+    ],
+    "picture": "🐱",
+    "en": "I have a cat."
+   },
+   {
+    "id": "g-avoir-2",
+    "before": "Tu ",
+    "answer": "as",
+    "after": " un vélo.",
+    "options": [
+     "ai",
+     "as",
+     "a"
+    ],
+    "picture": "🚲",
+    "en": "You have a bicycle."
+   },
+   {
+    "id": "g-avoir-3",
+    "before": "Il ",
+    "answer": "a",
+    "after": " un chien.",
+    "options": [
+     "ai",
+     "as",
+     "a"
+    ],
+    "picture": "🐶",
+    "en": "He has a dog."
+   },
+   {
+    "id": "g-avoir-4",
+    "before": "Elle ",
+    "answer": "a",
+    "after": " une robe rouge.",
+    "options": [
+     "ai",
+     "a",
+     "ont"
+    ],
+    "picture": "👗",
+    "en": "She has a red dress."
+   },
+   {
+    "id": "g-avoir-5",
+    "before": "Nous ",
+    "answer": "avons",
+    "after": " deux livres.",
+    "options": [
+     "avons",
+     "avez",
+     "ont"
+    ],
+    "picture": "📕📗",
+    "en": "We have two books."
+   },
+   {
+    "id": "g-avoir-6",
+    "before": "Vous ",
+    "answer": "avez",
+    "after": " une belle maison.",
+    "options": [
+     "avons",
+     "avez",
+     "ont"
+    ],
+    "picture": "🏠",
+    "en": "You have a beautiful house."
+   },
+   {
+    "id": "g-avoir-7",
+    "before": "Ils ",
+    "answer": "ont",
+    "after": " faim.",
+    "options": [
+     "avons",
+     "avez",
+     "ont"
+    ],
+    "picture": "🍽️",
+    "en": "They are hungry."
+   },
+   {
+    "id": "g-avoir-8",
+    "before": "Elles ",
+    "answer": "ont",
+    "after": " des patins.",
+    "options": [
+     "a",
+     "avez",
+     "ont"
+    ],
+    "picture": "⛸️⛸️",
+    "en": "They have skates."
+   },
+   {
+    "id": "g-avoir-9",
+    "before": "J'",
+    "answer": "ai",
+    "after": " mal aux dents.",
+    "options": [
+     "ai",
+     "as",
+     "ont"
+    ],
+    "picture": "🦷",
+    "en": "My teeth hurt."
+   },
+   {
+    "id": "g-avoir-10",
+    "before": "Tu ",
+    "answer": "as",
+    "after": " froid.",
+    "options": [
+     "ai",
+     "as",
+     "a"
+    ],
+    "picture": "🥶",
+    "en": "You are cold."
+   }
+  ]
+ },
+ {
+  "id": "ne-pas",
+  "fr": "Oui ou non ?",
+  "en": "saying not",
+  "picture": "🙅",
+  "grade": 2,
+  "rule": {
+   "id": "gr-ne-pas",
+   "fr": "Pour dire non, on met ne et pas autour du verbe.",
+   "en": "To say not, put ne and pas around the verb."
+  },
+  "items": [
+   {
+    "id": "g-ne-pas-1",
+    "before": "",
+    "answer": "J'aime",
+    "after": " les pommes.",
+    "options": [
+     "J'aime",
+     "Je n'aime pas"
+    ],
+    "picture": "🍎👍",
+    "en": "I like apples."
+   },
+   {
+    "id": "g-ne-pas-2",
+    "before": "",
+    "answer": "Je n'aime pas",
+    "after": " les brocolis.",
+    "options": [
+     "J'aime",
+     "Je n'aime pas"
+    ],
+    "picture": "🥦👎",
+    "en": "I don't like broccoli."
+   },
+   {
+    "id": "g-ne-pas-3",
+    "before": "",
+    "answer": "Il pleut",
+    "after": ".",
+    "options": [
+     "Il pleut",
+     "Il ne pleut pas"
+    ],
+    "picture": "🌧️",
+    "en": "It's raining."
+   },
+   {
+    "id": "g-ne-pas-4",
+    "before": "",
+    "answer": "Il ne pleut pas",
+    "after": ".",
+    "options": [
+     "Il pleut",
+     "Il ne pleut pas"
+    ],
+    "picture": "☀️",
+    "en": "It isn't raining."
+   },
+   {
+    "id": "g-ne-pas-5",
+    "before": "Le bébé ",
+    "answer": "dort",
+    "after": ".",
+    "options": [
+     "dort",
+     "ne dort pas"
+    ],
+    "picture": "👶💤",
+    "en": "The baby is sleeping."
+   },
+   {
+    "id": "g-ne-pas-6",
+    "before": "Le poisson ",
+    "answer": "ne marche pas",
+    "after": ".",
+    "options": [
+     "marche",
+     "ne marche pas"
+    ],
+    "picture": "🐟",
+    "en": "The fish does not walk."
+   },
+   {
+    "id": "g-ne-pas-7",
+    "before": "L'oiseau ",
+    "answer": "vole",
+    "after": ".",
+    "options": [
+     "vole",
+     "ne vole pas"
+    ],
+    "picture": "🐦",
+    "en": "The bird flies."
+   },
+   {
+    "id": "g-ne-pas-8",
+    "before": "La vache ",
+    "answer": "ne vole pas",
+    "after": ".",
+    "options": [
+     "vole",
+     "ne vole pas"
+    ],
+    "picture": "🐮",
+    "en": "The cow does not fly."
+   },
+   {
+    "id": "g-ne-pas-9",
+    "before": "",
+    "answer": "Je n'ai pas de",
+    "after": " chat.",
+    "options": [
+     "J'ai un",
+     "Je n'ai pas de"
+    ],
+    "picture": "🐱🚫",
+    "en": "I don't have a cat."
+   },
+   {
+    "id": "g-ne-pas-10",
+    "before": "Le lapin ",
+    "answer": "saute",
+    "after": ".",
+    "options": [
+     "saute",
+     "ne saute pas"
+    ],
+    "picture": "🐰",
+    "en": "The rabbit hops."
+   }
+  ]
+ },
+ {
+  "id": "hier-demain",
+  "fr": "Hier ou demain ?",
+  "en": "yesterday or tomorrow",
+  "picture": "📅",
+  "grade": 2,
+  "rule": {
+   "id": "gr-hier-demain",
+   "fr": "Hier, j'ai joué. Demain, je vais jouer.",
+   "en": "Yesterday, I played. Tomorrow, I am going to play."
+  },
+  "items": [
+   {
+    "id": "g-hier-demain-1",
+    "before": "",
+    "answer": "Hier",
+    "after": ", j'ai mangé une pizza.",
+    "options": [
+     "Hier",
+     "Demain"
+    ],
+    "picture": "🍕",
+    "en": "Yesterday, I ate a pizza."
+   },
+   {
+    "id": "g-hier-demain-2",
+    "before": "",
+    "answer": "Demain",
+    "after": ", je vais jouer au hockey.",
+    "options": [
+     "Hier",
+     "Demain"
+    ],
+    "picture": "🏒",
+    "en": "Tomorrow, I am going to play hockey."
+   },
+   {
+    "id": "g-hier-demain-3",
+    "before": "",
+    "answer": "Hier",
+    "after": ", j'ai joué au ballon.",
+    "options": [
+     "Hier",
+     "Demain"
+    ],
+    "picture": "⚽",
+    "en": "Yesterday, I played ball."
+   },
+   {
+    "id": "g-hier-demain-4",
+    "before": "",
+    "answer": "Demain",
+    "after": ", il va neiger.",
+    "options": [
+     "Hier",
+     "Demain"
+    ],
+    "picture": "❄️",
+    "en": "Tomorrow, it is going to snow."
+   },
+   {
+    "id": "g-hier-demain-5",
+    "before": "",
+    "answer": "Hier",
+    "after": ", il a neigé.",
+    "options": [
+     "Hier",
+     "Demain"
+    ],
+    "picture": "⛄",
+    "en": "Yesterday, it snowed."
+   },
+   {
+    "id": "g-hier-demain-6",
+    "before": "",
+    "answer": "Demain",
+    "after": ", on va prendre l'avion.",
+    "options": [
+     "Hier",
+     "Demain"
+    ],
+    "picture": "✈️",
+    "en": "Tomorrow, we are going to take the plane."
+   },
+   {
+    "id": "g-hier-demain-7",
+    "before": "",
+    "answer": "Hier",
+    "after": ", j'ai dessiné un chat.",
+    "options": [
+     "Hier",
+     "Demain"
+    ],
+    "picture": "✏️🐱",
+    "en": "Yesterday, I drew a cat."
+   },
+   {
+    "id": "g-hier-demain-8",
+    "before": "",
+    "answer": "Demain",
+    "after": ", je vais aller au zoo.",
+    "options": [
+     "Hier",
+     "Demain"
+    ],
+    "picture": "🦁",
+    "en": "Tomorrow, I am going to go to the zoo."
+   },
+   {
+    "id": "g-hier-demain-9",
+    "before": "",
+    "answer": "Hier",
+    "after": ", tu as gagné.",
+    "options": [
+     "Hier",
+     "Demain"
+    ],
+    "picture": "🏆",
+    "en": "Yesterday, you won."
+   },
+   {
+    "id": "g-hier-demain-10",
+    "before": "",
+    "answer": "Demain",
+    "after": ", nous allons nager.",
+    "options": [
+     "Hier",
+     "Demain"
+    ],
+    "picture": "🏊",
+    "en": "Tomorrow, we are going to swim."
+   }
+  ]
+ },
+ {
+  "id": "accord",
+  "fr": "Vert ou verte ?",
+  "en": "adjectives that match",
+  "picture": "🍏",
+  "grade": 3,
+  "rule": {
+   "id": "gr-accord",
+   "fr": "L'adjectif change avec le nom : le sapin est vert, la pomme est verte.",
+   "en": "The describing word changes to match the noun."
+  },
+  "items": [
+   {
+    "id": "g-accord-1",
+    "before": "La pomme est ",
+    "answer": "verte",
+    "after": ".",
+    "options": [
+     "vert",
+     "verte"
+    ],
+    "picture": "🍏",
+    "en": "The apple is green."
+   },
+   {
+    "id": "g-accord-2",
+    "before": "Le sapin est ",
+    "answer": "vert",
+    "after": ".",
+    "options": [
+     "vert",
+     "verte"
+    ],
+    "picture": "🌲",
+    "en": "The fir tree is green."
+   },
+   {
+    "id": "g-accord-3",
+    "before": "Le chat est ",
+    "answer": "petit",
+    "after": ".",
+    "options": [
+     "petit",
+     "petite"
+    ],
+    "picture": "🐱",
+    "en": "The cat is small."
+   },
+   {
+    "id": "g-accord-4",
+    "before": "La souris est ",
+    "answer": "petite",
+    "after": ".",
+    "options": [
+     "petit",
+     "petite"
+    ],
+    "picture": "🐭",
+    "en": "The mouse is small."
+   },
+   {
+    "id": "g-accord-5",
+    "before": "L'éléphant est ",
+    "answer": "grand",
+    "after": ".",
+    "options": [
+     "grand",
+     "grande"
+    ],
+    "picture": "🐘",
+    "en": "The elephant is big."
+   },
+   {
+    "id": "g-accord-6",
+    "before": "La girafe est ",
+    "answer": "grande",
+    "after": ".",
+    "options": [
+     "grand",
+     "grande"
+    ],
+    "picture": "🦒",
+    "en": "The giraffe is tall."
+   },
+   {
+    "id": "g-accord-7",
+    "before": "La neige est ",
+    "answer": "blanche",
+    "after": ".",
+    "options": [
+     "blanc",
+     "blanche"
+    ],
+    "picture": "❄️",
+    "en": "The snow is white."
+   },
+   {
+    "id": "g-accord-8",
+    "before": "Le mouton est ",
+    "answer": "blanc",
+    "after": ".",
+    "options": [
+     "blanc",
+     "blanche"
+    ],
+    "picture": "🐑",
+    "en": "The sheep is white."
+   },
+   {
+    "id": "g-accord-9",
+    "before": "Le gâteau est ",
+    "answer": "bon",
+    "after": ".",
+    "options": [
+     "bon",
+     "bonne"
+    ],
+    "picture": "🎂",
+    "en": "The cake is good."
+   },
+   {
+    "id": "g-accord-10",
+    "before": "La pizza est ",
+    "answer": "bonne",
+    "after": ".",
+    "options": [
+     "bon",
+     "bonne"
+    ],
+    "picture": "🍕",
+    "en": "The pizza is good."
+   }
+  ]
+ },
+ {
+  "id": "verbes-er",
+  "fr": "Je joue, tu joues",
+  "en": "verbs like jouer",
+  "picture": "🏒",
+  "grade": 3,
+  "rule": {
+   "id": "gr-verbes-er",
+   "fr": "Je joue, tu joues, il joue, nous jouons, vous jouez, ils jouent.",
+   "en": "I play, you play, he plays, we play, you play, they play."
+  },
+  "items": [
+   {
+    "id": "g-verbes-er-1",
+    "before": "Je ",
+    "answer": "mange",
+    "after": " une pomme.",
+    "options": [
+     "mange",
+     "manges",
+     "mangent"
+    ],
+    "picture": "🍎",
+    "en": "I am eating an apple."
+   },
+   {
+    "id": "g-verbes-er-2",
+    "before": "Tu ",
+    "answer": "joues",
+    "after": " au hockey.",
+    "options": [
+     "joue",
+     "joues",
+     "jouent"
+    ],
+    "picture": "🏒",
+    "en": "You play hockey."
+   },
+   {
+    "id": "g-verbes-er-3",
+    "before": "Elle ",
+    "answer": "chante",
+    "after": " une chanson.",
+    "options": [
+     "chante",
+     "chantes",
+     "chantez"
+    ],
+    "picture": "🎤",
+    "en": "She sings a song."
+   },
+   {
+    "id": "g-verbes-er-4",
+    "before": "Nous ",
+    "answer": "regardons",
+    "after": " la télévision.",
+    "options": [
+     "regardons",
+     "regardez",
+     "regardent"
+    ],
+    "picture": "📺",
+    "en": "We are watching television."
+   },
+   {
+    "id": "g-verbes-er-5",
+    "before": "Vous ",
+    "answer": "parlez",
+    "after": " français.",
+    "options": [
+     "parlons",
+     "parlez",
+     "parlent"
+    ],
+    "picture": "💬",
+    "en": "You speak French."
+   },
+   {
+    "id": "g-verbes-er-6",
+    "before": "Ils ",
+    "answer": "jouent",
+    "after": " au ballon.",
+    "options": [
+     "joue",
+     "jouez",
+     "jouent"
+    ],
+    "picture": "⚽",
+    "en": "They are playing ball."
+   },
+   {
+    "id": "g-verbes-er-7",
+    "before": "Nous ",
+    "answer": "mangeons",
+    "after": " du gâteau.",
+    "options": [
+     "mangeons",
+     "mangez",
+     "mangent"
+    ],
+    "picture": "🎂",
+    "en": "We are eating cake."
+   },
+   {
+    "id": "g-verbes-er-8",
+    "before": "Tu ",
+    "answer": "danses",
+    "after": " bien.",
+    "options": [
+     "danse",
+     "danses",
+     "dansent"
+    ],
+    "picture": "💃",
+    "en": "You dance well."
+   },
+   {
+    "id": "g-verbes-er-9",
+    "before": "J'",
+    "answer": "aime",
+    "after": " les papillons.",
+    "options": [
+     "aime",
+     "aimes",
+     "aiment"
+    ],
+    "picture": "🦋",
+    "en": "I like butterflies."
+   },
+   {
+    "id": "g-verbes-er-10",
+    "before": "Vous ",
+    "answer": "fermez",
+    "after": " la porte.",
+    "options": [
+     "ferme",
+     "fermons",
+     "fermez"
+    ],
+    "picture": "🚪",
+    "en": "You close the door."
+   }
+  ]
+ }
+]

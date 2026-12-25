@@ -3,6 +3,7 @@
 A French learning app for early readers in French immersion. It is laid out like a set of lessons, with French throughout and English one tap away.
 
 - **14 lessons,** from farm animals to numbers up to 20. Each has words, sentences, a dialogue, actions to act out, words to trace, and practice.
+- **12 grammar lessons:** le/la, un/une, plurals, il/elle, mon/ma/mes, where things are, être, avoir, ne…pas, yesterday/tomorrow, adjectives that match, and -er verbs. Each has a spoken rule, examples to tap, then eight sentences to finish.
 - **7 games:** sound nets, easy pick, memory, balloons, a maze, word builder and sentence builder.
 - **A daily mission** of about five minutes: words to review, pictures, sounds, then speaking.
 - **Mon équipe:** stars earn a team of animal hockey players. Nothing earned can be lost.

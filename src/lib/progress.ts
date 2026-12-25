@@ -50,6 +50,8 @@ export const team: Teammate[] = [
   { emoji: '🛰️', name: 'le commandant', how: 'Finis 7 missions', has: (p) => p.sessions.filter((s) => s.game === 'mission').length >= 7 },
   { emoji: '🥅', name: 'le gardien', how: 'Gagne 3 étoiles aux filets', has: (p) => p.sessions.some((s) => s.game === 'nets' && s.stars === 3) },
   { emoji: '🧱', name: 'le constructeur', how: 'Construis des mots', has: (p) => p.sessions.some((s) => s.game === 'word') },
+  { emoji: '🦫', name: 'le castor', how: 'Finis une leçon de grammaire', has: (p) => p.sessions.some((s) => s.game === 'grammar') },
+  { emoji: '🎓', name: 'le professeur', how: 'Gagne 3 étoiles à 6 leçons de grammaire', has: (p) => [...bestStars(p.sessions)].filter(([l, n]) => l.startsWith('grammar:') && n === 3).length >= 6 },
   { emoji: '⭐', name: 'l’étoile du match', how: 'Gagne 3 étoiles à 5 jeux', has: (p) => [...bestStars(p.sessions).values()].filter((n) => n === 3).length >= 5 },
 ];
 

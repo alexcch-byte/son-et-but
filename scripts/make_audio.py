@@ -19,7 +19,10 @@ content = lambda name: json.loads((root / f"src/content/{name}.json").read_text(
 SOUNDS = {"ou": "ˈuː", "u": "ˈyː", "oi": "ˈwaː", "on": "ˈɔ̃ː", "an": "ˈɑ̃ː", "in": "ˈɛ̃ː", "ch": "ʃˈəː", "j": "ʒˈəː"}
 
 # Clips the voice's own French rules get wrong. Run --ipa and read the list after adding words.
-FIXES = {"p-corps-3": "me zjˈø sɔ̃ bʁˈœ̃", "a-ecole-2": "asje twˈa", "a-nature-2": "sɑ̃ la flˈœʁ",
+FIXES = {"gr-ou-est": "sˈyʁ, sˈu, dˈɑ̃, dəvˈɑ̃, dɛʁjˈɛʁ: se mˈo dˈiz ˈu",
+         "gr-verbes-er": "ʒə ʒˈu, ty ʒˈu, il ʒˈu, nu ʒwˈɔ̃, vu ʒwˈe, il ʒˈu", "g-verbes-er-2": "ty ʒˈu o ɔkˈɛ",
+         "g-verbes-er-6": "il ʒˈu o balˈɔ̃", "g-hier-demain-1": "jˈɛʁ, ʒe mɑ̃ʒˈe yn pidzˈa", "g-accord-10": "la pidzˈa ɛ bˈɔn",
+         "p-corps-3": "me zjˈø sɔ̃ bʁˈœ̃", "a-ecole-2": "asje twˈa", "a-nature-2": "sɑ̃ la flˈœʁ",
          "d-nombres-1": "kɔ̃bjɛ̃ də ʁɔ̃dˈɛl atˈy", "pizza": "la pidzˈa", "basketball": "lə baskɛtbˈɔl", "baseball": "lə bɛzbˈɔl"}
 
 
@@ -35,11 +38,16 @@ clips |= {f"theme-{t['id']}": (f"{t['fr']}.", 1.1) for t in content("themes")}
 clips |= {p["id"]: (p["fr"], 1.1) for p in content("phrases")}
 for lesson in content("lessons"):
     clips |= {x["id"]: (x["fr"], 1.15) for x in lesson["sentences"] + lesson["dialogue"]["lines"] + lesson["actions"]}
+grammar = content("grammar")
+clips |= {u["rule"]["id"]: (u["rule"]["fr"], 1.2) for u in grammar}
+clips |= {x["id"]: ((x["before"] + x["answer"] + x["after"]).rstrip(".") + ".", 1.15) for u in grammar for x in u["items"]}
 clips |= {cid: (f"[[{ipa}]].", clips[cid][1]) for cid, ipa in FIXES.items()}
+
 out = root / "src/audio"
 if "--english" in sys.argv:  # Load an English voice for this: it says each translation.
     out = out / "en"
     items = content("words") + [x for l in content("lessons") for x in l["sentences"] + l["dialogue"]["lines"] + l["actions"]]
+    items += [x for u in grammar for x in [u["rule"], *u["items"]]]
     clips = {x["id"]: (x["en"] if x["en"][-1] in ".!?" else x["en"].split(" (")[0] + ".", 1.1) for x in items}
 out.mkdir(exist_ok=True)
 

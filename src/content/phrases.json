@@ -10,5 +10,6 @@
   {"id": "construis-mot", "fr": "Construis le mot !", "en": "Listen, then tap the pieces in order to build the word."},
   {"id": "construis-phrase", "fr": "Construis la phrase !", "en": "Listen, then tap the words in order to build the sentence."},
   {"id": "trouve-paires", "fr": "Trouve les paires !", "en": "Turn over two cards. Find the pictures that match."},
-  {"id": "mission-finie", "fr": "Mission accomplie !", "en": "Mission complete!"}
+  {"id": "mission-finie", "fr": "Mission accomplie !", "en": "Mission complete!"},
+  {"id": "choisis-mot", "fr": "Choisis le bon mot !", "en": "Choose the right word to finish the sentence."}
 ]

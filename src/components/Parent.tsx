@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { clipGroups, getWord, soundKey, themes, units, vocabKey, withArticle } from '../lib/content';
+import { clipGroups, getWord, grammar, grammarKey, soundKey, themes, units, vocabKey, withArticle } from '../lib/content';
 import { isOwn, playBlob, removeOwn, say, saveOwn, stop } from '../lib/audio';
 import { clearProgress, db, exportProgress, importProgress, safe, type Attempt, type CardRow } from '../lib/db';
 import { countStars, loadProgress } from '../lib/progress';
@@ -89,6 +89,7 @@ export function Parent({ onClose }: { onClose: () => void }) {
   };
   const byUnit = units.map((u) => ({ id: u.id, sounds: u.sounds.map((s) => ({ id: s.id, ...score(s.words.map((w) => soundKey(u.id, w))) })) }))
     .filter((u) => u.sounds.some((s) => s.n));
+  const byRule = grammar.map((u) => ({ u, ...score(u.items.map((i) => grammarKey(u.id, i.id))) })).filter((r) => r.n);
   const cardOf = new Map(cards.map((r) => [r.id, r.card]));
   const byTheme = themes.map((t) => {
     const mine = t.words.map((w) => cardOf.get(vocabKey(w)));
@@ -113,6 +114,10 @@ export function Parent({ onClose }: { onClose: () => void }) {
             <div className="bar" key={s.id}><b className={`net${i}`} lang="fr">{s.id}</b>
               <span><i className={`net${i}`} style={{ width: `${s.n ? (100 * s.right) / s.n : 0}%` }} /></span>
               <em>{s.right} of {s.n}</em></div>))}</div>)}</>}
+        {byRule.length > 0 && <><h3>Grammar</h3>
+          <p>Right on the first try, without the hint. With two choices, guessing gives about 50%.</p>
+          <ul className="wordlist themes">{byRule.map(({ u, n, right }) => (
+            <li key={u.id}><span><span lang="fr">{u.fr}</span> <small>{u.en}, about Grade {u.grade}</small></span><em>{right} of {n}</em></li>))}</ul></>}
         <h3>Vocabulary</h3>
         <p>“Known” means the review schedule expects the word to be remembered for about a week.</p>
         <ul className="wordlist themes">{byTheme.map(({ t, met, known }) => (

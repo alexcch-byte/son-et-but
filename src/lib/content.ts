@@ -2,6 +2,7 @@ import rawWords from '../content/words.json';
 import rawSounds from '../content/sounds.json';
 import rawThemes from '../content/themes.json';
 import rawLessons from '../content/lessons.json';
+import rawGrammar from '../content/grammar.json';
 import rawPhrases from '../content/phrases.json';
 
 export interface Word {
@@ -20,7 +21,15 @@ export interface Theme { id: string; fr: string; en: string; picture: string; wo
 /** A sentence, action or line of dialogue. */
 export interface Line { id: string; fr: string; en: string; picture?: string; who?: string }
 export interface Lesson { theme: string; sentences: Line[]; dialogue: { fr: string; en: string; lines: Line[] }; actions: Line[] }
+/** A sentence with a missing word. scene draws where the picture is, for the words that say where. */
+export interface GrammarItem {
+  id: string; before: string; answer: string; after: string; options: string[]; picture: string; en: string; scene?: string;
+}
+export interface GrammarUnit { id: string; fr: string; en: string; picture: string; grade: number; rule: Line; items: GrammarItem[] }
 export interface Content { words: Word[]; units: SoundUnit[]; themes: Theme[] }
+
+export const spelling = (w: Word) => w.graphemes.join('');
+export function fullText(i: GrammarItem) { return i.before + i.answer + i.after; }
 
 export const words = rawWords as Word[];
 export const units = rawSounds as SoundUnit[];
@@ -28,11 +37,20 @@ export const themes = rawThemes as Theme[];
 export const lessons = rawLessons as Lesson[];
 export const lessonFor = (theme: string) => lessons.find((l) => l.theme === theme)!;
 export const linesOf = (l: Lesson) => [...l.sentences, ...l.dialogue.lines, ...l.actions];
+
+/** Colours stay out of le/la practice: they are always "le". */
+const nounItems = (): GrammarItem[] => {
+  const colours = themes.find((t) => t.id === 'couleurs')!.words;
+  return words.filter((w) => (w.article === 'le' || w.article === 'la') && !colours.includes(w.id)).map((w) => (
+    { id: w.id, before: '', answer: w.article, after: ` ${spelling(w)}`, options: ['le', 'la'], picture: w.picture, en: w.en }));
+};
+/** In teaching order. le/la has no items of its own: it uses every le and la noun in the app, and their clips. */
+export const grammar: GrammarUnit[] = (rawGrammar as GrammarUnit[]).map((u) => (u.id === 'le-la' ? { ...u, items: nounItems() } : u));
+export const grammarLines = (rawGrammar as GrammarUnit[]).flatMap((u): Line[] => [u.rule, ...u.items.map((i) => ({ id: i.id, fr: fullText(i), en: i.en }))]);
 export const phrases = rawPhrases as { id: string; fr: string; en: string }[];
 
 export const wordById = new Map(words.map((w) => [w.id, w]));
 export const getWord = (id: string) => wordById.get(id)!;
-export const spelling = (w: Word) => w.graphemes.join('');
 export const withArticle = (w: Word) =>
   !w.article ? spelling(w) : w.article.endsWith("'") ? w.article + spelling(w) : `${w.article} ${spelling(w)}`;
 export const phrase = (id: string) => phrases.find((p) => p.id === id)!;
@@ -52,6 +70,7 @@ export const spellable = (t: Theme) =>
 export const soundKey = (unit: string, word: string) => (unit === 'ou-u' ? word : `${unit}:${word}`);
 export const vocabKey = (word: string) => `v:${word}`;
 export const spellKey = (word: string) => `w:${word}`;
+export const grammarKey = (unit: string, item: string) => `g:${unit}:${item}`;
 export const lineKey = (line: string) => `s:${line}`;
 
 /** Content rules. Run by the tests, so a broken word list fails the build. */
@@ -110,5 +129,6 @@ export const clipGroups = (() => {
     ...themes.map((t) => ({ title: t.fr, clips: t.words.filter((w) => !seen.has(w) && seen.add(w))
       .map((w) => ({ id: w, says: withArticle(getWord(w)) })) })),
     { title: 'Sentences, dialogues and actions', clips: lessons.flatMap(linesOf).map((l) => ({ id: l.id, says: l.fr })) },
+    { title: 'Grammar', clips: grammarLines.map((l) => ({ id: l.id, says: l.fr })) },
   ];
 })();

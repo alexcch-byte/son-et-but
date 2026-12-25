@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildable, clipGroups, contentErrors, lessonFor, lessons, linesOf, spellable, themes, tiles, units, words, type Content, type Word } from '../src/lib/content';
+import { buildable, clipGroups, contentErrors, fullText, grammar, grammarLines, lessonFor, lessons, linesOf, spellable, themes, tiles, units, words, type Content, type Word } from '../src/lib/content';
 
 const clips = clipGroups.flatMap((g) => g.clips.map((c) => c.id));
 
@@ -11,7 +11,7 @@ describe('content', () => {
     expect(new Set(clips).size).toBe(clips.length);
     const files = (dir: string) => readdirSync(dir).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)).sort();
     expect(files('src/audio')).toEqual([...clips].sort());
-    expect(files('src/audio/en')).toEqual([...words.map((w) => w.id), ...lessons.flatMap(linesOf).map((l) => l.id)].sort());
+    expect(files('src/audio/en')).toEqual([...words.map((w) => w.id), ...lessons.flatMap(linesOf).map((l) => l.id), ...grammarLines.map((l) => l.id)].sort());
   });
   it('catches bad entries', () => {
     const bad = (over: Partial<Word>): Content => ({ words: words.map((w) => (w.id === 'loup' ? { ...w, ...over } : w)), units, themes });
@@ -33,5 +33,15 @@ describe('content', () => {
     expect(tiles('Où est mon sac ?')).toEqual(['Où', 'est', 'mon', 'sac\u00a0?']);
     expect(themes.filter((t) => buildable(lessonFor(t.id)).length >= 3).length).toBeGreaterThanOrEqual(12);
     expect(themes.filter((t) => spellable(t).length >= 5).length).toBe(themes.length);
+  });
+  it.each(grammar)('grammar $id: enough clear questions', (u) => {
+    expect(u.items.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(u.items.map((i) => i.answer)).size).toBeGreaterThanOrEqual(2);
+    expect(new Set(u.items.map(fullText)).size).toBe(u.items.length);
+    for (const i of u.items) {
+      expect(i.options, i.id).toContain(i.answer);
+      expect(new Set(i.options).size, i.id).toBe(i.options.length);
+      expect(fullText(i), i.id).not.toMatch(/ {2}|^ | $/);
+    }
   });
 });

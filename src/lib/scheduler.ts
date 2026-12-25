@@ -1,5 +1,5 @@
 import { createEmptyCard, fsrs, Rating, type Card } from 'ts-fsrs';
-import { confusableWith, soundKey, vocabKey, type SoundUnit, type Theme } from './content';
+import { confusableWith, grammarKey, soundKey, vocabKey, type GrammarItem, type GrammarUnit, type SoundUnit, type Theme } from './content';
 import type { CardRow } from './db';
 
 const engine = fsrs();
@@ -37,6 +37,15 @@ export function pickSounds(unit: SoundUnit, rows: CardRow[], size = 10, now = ne
   return shuffle(unit.sounds.flatMap((s) =>
     byNeed(s.words, (w) => soundKey(unit.id, w), rows, now, random).order
       .slice(0, Math.floor(size / unit.sounds.length)).map((word) => ({ word, sound: s.id }))), random);
+}
+
+/** Eight questions, most needed first. le/la gets four of each, so always tapping one never pays. */
+export function pickGrammar(unit: GrammarUnit, rows: CardRow[], size = 8, now = new Date(), random = Math.random): GrammarItem[] {
+  const byId = new Map(unit.items.map((i) => [i.id, i]));
+  const order = byNeed(unit.items.map((i) => i.id), (id) => grammarKey(unit.id, id), rows, now, random).order.map((id) => byId.get(id)!);
+  const answers = [...new Set(unit.items.map((i) => i.answer))];
+  const picked = answers.length === 2 ? answers.flatMap((a) => order.filter((i) => i.answer === a).slice(0, size / 2)) : order.slice(0, size);
+  return shuffle(picked, random);
 }
 
 export interface VocabTurn { word: string; choices: string[] }
