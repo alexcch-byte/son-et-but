@@ -1,0 +1,34 @@
+{
+  "id": "ou-u",
+  "version": 1,
+  "sounds": [
+    { "id": "ou", "anchor": "loup" },
+    { "id": "u", "anchor": "lune" }
+  ],
+  "words": [
+    { "id": "loup", "sound": "ou", "article": "le", "graphemes": ["l", "ou", "p"], "picture": "🐺", "en": "wolf" },
+    { "id": "poule", "sound": "ou", "article": "la", "graphemes": ["p", "ou", "l", "e"], "picture": "🐔", "en": "hen" },
+    { "id": "souris", "sound": "ou", "article": "la", "graphemes": ["s", "ou", "r", "i", "s"], "picture": "🐭", "en": "mouse" },
+    { "id": "hibou", "sound": "ou", "article": "le", "graphemes": ["h", "i", "b", "ou"], "picture": "🦉", "en": "owl" },
+    { "id": "mouton", "sound": "ou", "article": "le", "graphemes": ["m", "ou", "t", "on"], "picture": "🐑", "en": "sheep" },
+    { "id": "bouche", "sound": "ou", "article": "la", "graphemes": ["b", "ou", "ch", "e"], "picture": "👄", "en": "mouth" },
+    { "id": "kangourou", "sound": "ou", "article": "le", "graphemes": ["k", "an", "g", "ou", "r", "ou"], "picture": "🦘", "en": "kangaroo" },
+    { "id": "fourmi", "sound": "ou", "article": "la", "graphemes": ["f", "ou", "r", "m", "i"], "picture": "🐜", "en": "ant" },
+    { "id": "lune", "sound": "u", "article": "la", "graphemes": ["l", "u", "n", "e"], "picture": "🌙", "en": "moon" },
+    { "id": "tortue", "sound": "u", "article": "la", "graphemes": ["t", "o", "r", "t", "u", "e"], "picture": "🐢", "en": "turtle" },
+    { "id": "fusee", "sound": "u", "article": "la", "graphemes": ["f", "u", "s", "é", "e"], "picture": "🚀", "en": "rocket" },
+    { "id": "mur", "sound": "u", "article": "le", "graphemes": ["m", "u", "r"], "picture": "🧱", "en": "wall" },
+    { "id": "voiture", "sound": "u", "article": "la", "graphemes": ["v", "oi", "t", "u", "r", "e"], "picture": "🚗", "en": "car" },
+    { "id": "cactus", "sound": "u", "article": "le", "graphemes": ["c", "a", "c", "t", "u", "s"], "picture": "🌵", "en": "cactus" },
+    { "id": "plume", "sound": "u", "article": "la", "graphemes": ["p", "l", "u", "m", "e"], "picture": "🪶", "en": "feather" },
+    { "id": "laitue", "sound": "u", "article": "la", "graphemes": ["l", "ai", "t", "u", "e"], "picture": "🥬", "en": "lettuce" }
+  ],
+  "phrases": [
+    { "id": "allons-y", "fr": "Allons-y !", "en": "Let's go!" },
+    { "id": "quel-filet", "fr": "Dans quel filet ?", "en": "Listen to the word. Tap the net with the sound you hear." },
+    { "id": "et-le-but", "fr": "Et le but !", "en": "Goal!" },
+    { "id": "ecoute-encore", "fr": "Écoute encore.", "en": "Listen again." },
+    { "id": "a-toi", "fr": "À toi de parler !", "en": "Your turn to speak. Tap the microphone and say the word." },
+    { "id": "bravo", "fr": "Bravo ! Tu as fini.", "en": "Well done! You're finished for today." }
+  ]
+}
