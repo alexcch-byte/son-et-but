@@ -39,7 +39,7 @@ export default defineConfig(({ mode }) => ({
           manifest: {
             name: 'Son et but !',
             short_name: 'Son et but',
-            description: 'A French sound game for early readers',
+            description: 'A French learning app for early readers',
             lang: 'fr-CA',
             display: 'fullscreen',
             background_color: '#0b2f6b',
